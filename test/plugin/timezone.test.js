@@ -598,6 +598,18 @@ describe('dayjs.tz() with non-ISO strings and no format', () => {
       .toBe('2020-10-15 12:30')
   })
 
+  it('distinguishes a hyphenated year from a numeric offset', () => {
+    expect(dayjs.tz('01-Aug-2025', 'UTC').toISOString()).toBe('2025-08-01T00:00:00.000Z')
+    const numericDate = '08-19-2025'
+    const expected = Number.isNaN(Date.parse(numericDate)) ? NaN : Date.UTC(2025, 7, 19)
+    expect(dayjs.tz(numericDate, 'UTC').valueOf()).toBe(expected)
+    expect(dayjs.tz('01-Aug-2025 02:30 -0700', 'UTC').toISOString())
+      .toBe('2025-08-01T09:30:00.000Z')
+    // Native support for a trailing offset after the year varies by engine.
+    const offsetAfterYear = '02:30 Aug 1 2025+0530'
+    expect(dayjs.tz(offsetAfterYear, 'UTC').valueOf()).toBe(dayjs.utc(offsetAfterYear).valueOf())
+  })
+
   it('preserves wall time through a DST gap in the host timezone', () => {
     expect(dayjs.tz('03/09/2025 02:30', 'UTC').toISOString())
       .toBe('2025-03-09T02:30:00.000Z')
