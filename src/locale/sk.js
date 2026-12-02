@@ -49,12 +49,20 @@ function translate(number, withoutSuffix, key, isFuture) {
   }
 }
 /* eslint-enable */
+const monthStandalone = 'január_február_marec_apríl_máj_jún_júl_august_september_október_november_december'.split('_')
+const monthFormat = 'januára_februára_marca_apríla_mája_júna_júla_augusta_septembra_októbra_novembra_decembra'.split('_')
+const months = (instance, format) => (
+  /D[oD]?\.?(\[[^[\]]*\]|\s)+MMMM/.test(format) ? monthFormat : monthStandalone
+)[instance.month()]
+months.s = monthStandalone
+months.f = monthFormat
+
 const locale = {
   name: 'sk',
   weekdays: 'nedeľa_pondelok_utorok_streda_štvrtok_piatok_sobota'.split('_'),
   weekdaysShort: 'ne_po_ut_st_št_pi_so'.split('_'),
   weekdaysMin: 'ne_po_ut_st_št_pi_so'.split('_'),
-  months: 'január_február_marec_apríl_máj_jún_júl_august_september_október_november_december'.split('_'),
+  months,
   monthsShort: 'jan_feb_mar_apr_máj_jún_júl_aug_sep_okt_nov_dec'.split('_'),
   weekStart: 1,
   yearStart: 4,
