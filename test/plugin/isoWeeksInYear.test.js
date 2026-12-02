@@ -28,3 +28,11 @@ it('isoWeeksInYear', () => {
   expect(dayjs('2014').isoWeeksInYear()).toBe(52)
   expect(dayjs('2015').isoWeeksInYear()).toBe(53)
 })
+
+it('isoWeeksInYear returns NaN for invalid dates', () => {
+  [null, NaN, 'not a date', new Date(NaN)].forEach((input) => {
+    const date = dayjs(input)
+    expect(date.isValid()).toBe(false)
+    expect(date.isoWeeksInYear()).toBeNaN()
+  })
+})
