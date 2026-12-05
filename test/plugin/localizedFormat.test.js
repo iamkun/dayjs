@@ -2,6 +2,8 @@ import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
 import es from '../../src/locale/es'
+import enGb from '../../src/locale/en-gb'
+import fi from '../../src/locale/fi'
 import znCn from '../../src/locale/zh-cn'
 import localizedFormat from '../../src/plugin/localizedFormat'
 
@@ -115,4 +117,32 @@ it('Uses the localized uppercase formats as a base for lowercase formats, if not
     const adaptedFormat = upperCaseFormat.replace(/(\[[^\]]+])|(MMMM|MM|DD|dddd)/g, (_, a, b) => a || b.slice(1))
     expect(spanishDate.format(option)).toBe(spanishDate.format(adaptedFormat))
   })
+})
+
+it('Supports localized short dates', () => {
+  expect(dayjs('2020-01-13').locale('en').format('S')).toBe('01/13')
+  expect(dayjs('2020-01-13').locale(enGb).format('S')).toBe('13/01')
+  expect(dayjs('2020-01-31').locale(fi).format('S')).toBe('31.1.')
+})
+
+it('Falls back to the English short date when a locale does not define one', () => {
+  const mockLocale = {
+    name: 'mock',
+    weekdays: Array(7).fill(' '),
+    months: Array(12).fill(' ')
+  }
+
+  expect(dayjs('2020-01-13').locale(mockLocale).format('S')).toBe('01/13')
+})
+
+it('Preserves other S tokens, localized formats, and bracket literals', () => {
+  const date = dayjs('2020-01-13T04:05:06.789').locale('en')
+
+  expect(date.format('SS')).toBe('SS')
+  expect(date.format('SSS')).toBe('789')
+  expect(date.format('[S]')).toBe('S')
+  expect(date.format('L')).toBe('01/13/2020')
+  expect(date.format('l')).toBe('1/13/2020')
+  expect(date.format('LL')).toBe('January 13, 2020')
+  expect(date.format('LLL')).toBe('January 13, 2020 4:05 AM')
 })
