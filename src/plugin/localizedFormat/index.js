@@ -8,7 +8,7 @@ export default (o, c, d) => {
   d.en.formats = englishFormats
   proto.format = function (formatStr = FORMAT_DEFAULT) {
     const { formats = {} } = this.$locale()
-    const result = u(formatStr, formats)
+    const result = u(formatStr, formats, true)
     return oldFormat.call(this, result)
   }
 }

@@ -26,6 +26,7 @@ const locale = {
     yy: '%d years'
   },
   formats: {
+    S: 'DD/MM',
     LT: 'HH:mm',
     LTS: 'HH:mm:ss',
     L: 'DD/MM/YYYY',
