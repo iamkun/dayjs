@@ -264,7 +264,7 @@ const manipulateDuration = (date, duration, k) =>
     .add(duration.days() * k, 'd')
     .add(duration.hours() * k, 'h')
     .add(duration.minutes() * k, 'm')
-    .add(duration.seconds() * k, 's')
+    .add(roundNumber(duration.seconds()) * k, 's')
     .add(duration.milliseconds() * k, 'ms')
 
 export default (option, Dayjs, dayjs) => {
