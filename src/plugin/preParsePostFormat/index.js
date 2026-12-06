@@ -1,9 +1,10 @@
 // Plugin template from https://day.js.org/docs/en/plugin/plugin
-export default (option, dayjsClass) => {
+export default (option, dayjsClass, dayjs) => {
   const oldParse = dayjsClass.prototype.parse
   dayjsClass.prototype.parse = function (cfg) {
     if (typeof cfg.date === 'string') {
-      const locale = this.$locale()
+      const localeName = cfg.args[2]
+      const locale = (typeof localeName === 'string' && dayjs.Ls[localeName]) || this.$locale()
       cfg.date =
         locale && locale.preparse ? locale.preparse(cfg.date) : cfg.date
     }
