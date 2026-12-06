@@ -217,8 +217,12 @@ test('Add and subtract fractional-second durations without counting milliseconds
 
   expect(elapsed(dayjs.duration('PT0.1S'))).toBe(100)
   expect(elapsed(dayjs.duration({ seconds: 1.5 }))).toBe(1500)
+  expect(elapsed(dayjs.duration({ seconds: 0.75, milliseconds: 500 }))).toBe(1250)
   expect(elapsed(dayjs.duration(1500))).toBe(1500)
   expect(start.subtract(dayjs.duration('PT0.1S')).valueOf()).toBe(start.valueOf() - 100)
+  expect(
+    start.subtract(dayjs.duration({ seconds: 0.75, milliseconds: 500 })).valueOf()
+  ).toBe(start.valueOf() - 1250)
 })
 
 describe('Subtract', () => {

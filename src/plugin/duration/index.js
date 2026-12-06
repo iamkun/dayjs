@@ -258,14 +258,18 @@ class Duration {
   asYears() { return this.as('years') }
 }
 
-const manipulateDuration = (date, duration, k) =>
-  date.add(duration.years() * k, 'y')
+const manipulateDuration = (date, duration, k) => {
+  const seconds = roundNumber(
+    duration.seconds() + (duration.$d.milliseconds || 0) / MILLISECONDS_A_SECOND
+  )
+  return date.add(duration.years() * k, 'y')
     .add(duration.months() * k, 'M')
     .add(duration.days() * k, 'd')
     .add(duration.hours() * k, 'h')
     .add(duration.minutes() * k, 'm')
-    .add(roundNumber(duration.seconds()) * k, 's')
+    .add(seconds * k, 's')
     .add(duration.milliseconds() * k, 'ms')
+}
 
 export default (option, Dayjs, dayjs) => {
   $d = dayjs
