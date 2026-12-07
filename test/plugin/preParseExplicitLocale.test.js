@@ -56,3 +56,15 @@ it('does not preparse with the global locale when English is explicitly selected
   const input = ar.postformat('2026-10-09')
   expect(dayjs(input, 'YYYY-MM-DD', 'en').isValid()).toBe(false)
 })
+
+
+locales.forEach((locale) => {
+  it(`keeps the global ${locale.name} locale when the format is undefined`, () => {
+    dayjs.locale(locale.name)
+    const input = locale.postformat('2026-10-09')
+    const parsed = dayjs(input, undefined, 'en')
+    expect(parsed.isValid()).toBe(true)
+    expect(parsed.locale('en').format('YYYY-MM-DD')).toBe('2026-10-09')
+    expect(dayjs.utc(input, undefined, 'en').toISOString()).toBe('2026-10-09T00:00:00.000Z')
+  })
+})

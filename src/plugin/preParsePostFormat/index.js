@@ -3,7 +3,8 @@ export default (option, dayjsClass, dayjs) => {
   const oldParse = dayjsClass.prototype.parse
   dayjsClass.prototype.parse = function (cfg) {
     if (typeof cfg.date === 'string') {
-      const localeName = cfg.args[2]
+      const format = cfg.args[1]
+      const localeName = (typeof format === 'string' || format instanceof Array) && cfg.args[2]
       const locale = (typeof localeName === 'string' && dayjs.Ls[localeName]) || this.$locale()
       cfg.date =
         locale && locale.preparse ? locale.preparse(cfg.date) : cfg.date
