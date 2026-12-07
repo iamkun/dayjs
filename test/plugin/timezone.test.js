@@ -610,6 +610,18 @@ describe('dayjs.tz() with non-ISO strings and no format', () => {
     expect(dayjs.tz(offsetAfterYear, 'UTC').valueOf()).toBe(dayjs.utc(offsetAfterYear).valueOf())
   })
 
+  it('distinguishes a hyphenated day from a numeric offset', () => {
+    const yearFirstDate = '2025-Aug-01'
+    // Native support for this spelling varies by engine.
+    const expected = Number.isNaN(Date.parse(yearFirstDate)) ? NaN : Date.UTC(2025, 7, 1)
+    expect(dayjs.tz(yearFirstDate, 'UTC').valueOf()).toBe(expected)
+
+    const explicitOffset = `02:30 -0700 ${yearFirstDate}`
+    const supportsExplicitOffset = !Number.isNaN(Date.parse(explicitOffset))
+    const expectedOffset = supportsExplicitOffset ? Date.UTC(2025, 7, 1, 9, 30) : NaN
+    expect(dayjs.tz(explicitOffset, 'UTC').valueOf()).toBe(expectedOffset)
+  })
+
   it('preserves wall time through a DST gap in the host timezone', () => {
     expect(dayjs.tz('03/09/2025 02:30', 'UTC').toISOString())
       .toBe('2025-03-09T02:30:00.000Z')
