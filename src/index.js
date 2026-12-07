@@ -40,8 +40,10 @@ const dayjs = function (date, c) {
   if (isDayjs(date)) {
     return date.clone()
   }
-  // eslint-disable-next-line no-nested-ternary
-  const cfg = typeof c === 'object' ? c : {}
+  const cfg = {}
+  if (c && typeof c === 'object' && !Array.isArray(c)) {
+    Object.keys(c).forEach((k) => { cfg[k] = c[k] })
+  }
   cfg.date = date
   cfg.args = arguments// eslint-disable-line prefer-rest-params
   return new Dayjs(cfg) // eslint-disable-line no-use-before-define
