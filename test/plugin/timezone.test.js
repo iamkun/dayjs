@@ -619,8 +619,7 @@ describe('dayjs.tz() with non-ISO strings and no format', () => {
     const explicitOffset = `02:30 -0700 ${yearFirstDate}`
     const supportsExplicitOffset = !Number.isNaN(Date.parse(explicitOffset))
     const expectedOffset = supportsExplicitOffset ? Date.UTC(2025, 7, 1, 9, 30) : NaN
-    expect(dayjs.tz(explicitOffset, 'UTC').valueOf()).toBe(expectedOffset)
-  })
+    expect(dayjs.tz(explicitOffset, 'UTC').valueOf()).toBe(expectedOffset)\n\n    const mixedSeparatorDate = '2025 Aug-01'\n    const supportsMixedSeparator = !Number.isNaN(Date.parse(mixedSeparatorDate))\n    const expectedMixedSeparator = supportsMixedSeparator ? Date.UTC(2025, 7, 1) : NaN\n    expect(dayjs.tz(mixedSeparatorDate, 'UTC').valueOf()).toBe(expectedMixedSeparator)\n\n    const mixedSeparatorOffset = `02:30 -0700 ${mixedSeparatorDate}`\n    const supportsMixedSeparatorOffset = !Number.isNaN(Date.parse(mixedSeparatorOffset))\n    const expectedMixedSeparatorOffset = supportsMixedSeparatorOffset\n      ? Date.UTC(2025, 7, 1, 9, 30)\n      : NaN\n    expect(dayjs.tz(mixedSeparatorOffset, 'UTC').valueOf()).toBe(expectedMixedSeparatorOffset)\n  })
 
   it('preserves wall time through a DST gap in the host timezone', () => {
     expect(dayjs.tz('03/09/2025 02:30', 'UTC').toISOString())

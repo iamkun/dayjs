@@ -2,7 +2,7 @@ import { MIN, MS, REGEX_PARSE } from '../../constant'
 
 const REGEX_NAMED_OFFSET = /(?:\b|\d)z\b|\b(?:UTC?|GMT|[ECMP][SD]T)\b/i
 const REGEX_NUMERIC_OFFSET = /(?:^|\s|:\d+(?:\.\d+)?|[ap]m)[+-]\d{1,2}(?::?\d{2})?\b|[+-]\d\d(?::?\d\d)?\s*$/i
-const REGEX_DASHED_DATE = /\b(?:(?:\d{1,2}-(?:[a-z]+|\d{1,2})|[a-z]+-\d{1,2})-[1-9]\d{3}|[1-9]\d{3}-[a-z]+-\d{1,2})\s*$/i
+const REGEX_DASHED_DATE = /\b(?:(?:\d{1,2}-(?:[a-z]+|\d{1,2})|[a-z]+-\d{1,2})-[1-9]\d{3}|[1-9]\d{3}[-\s]+[a-z]+-\d{1,2})\s*$/i
 const REGEX_EXPANDED_ISO_TIME = /^[+-]\d{6}-\d{2}-\d{2}T/i
 
 const hasExplicitOffset = (input) => {
