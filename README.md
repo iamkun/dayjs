@@ -157,6 +157,10 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 <a href="https://unaimytext.com" target="_blank">
   <img width="70" src="https://github.com/user-attachments/assets/8510473a-c097-4bc9-8c61-b7515194f6f5">
 </a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://opencollective.com/bluelight" target="_blank">
+  <img width="70" src="https://github.com/user-attachments/assets/5108c56e-9666-45a6-bd0d-9f4b26597987">
+</a>
 
 
 ## Contributors
