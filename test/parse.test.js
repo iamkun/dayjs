@@ -100,6 +100,22 @@ describe('Parse', () => {
     expect(dayjs('otherString').isValid()).toBe(false)
     expect(dayjs(null).toString().toLowerCase()).toBe(moment(null).toString().toLowerCase())
   })
+
+  it('does not mutate or fail on non-config second arguments', () => {
+    const formats = ['DD-MM-YYYY', 'DD.MM.YYYY']
+    dayjs('22.11.2022', formats)
+    expect(Object.keys(formats)).toEqual(['0', '1'])
+
+    const frozenFormats = Object.freeze(['DD-MM-YYYY', 'DD.MM.YYYY'])
+    expect(() => dayjs('22.11.2022', frozenFormats)).not.toThrow()
+
+    expect(() => dayjs('22.11.2022', null)).not.toThrow()
+
+    const opts = Object.freeze({ locale: 'en', utc: true })
+    const d = dayjs('2022-11-22', opts)
+    expect(d.isValid()).toBe(true)
+    expect(Object.keys(opts)).toEqual(['locale', 'utc'])
+  })
 })
 
 it('Unix Timestamp Number (milliseconds) 1523520536000', () => {
