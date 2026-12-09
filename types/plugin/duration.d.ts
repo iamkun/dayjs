@@ -83,6 +83,6 @@ declare module 'dayjs' {
   /**
    * @param time If unit is not present, time treated as number of milliseconds
    */
-  export const duration: plugin.CreateDurationType & (() => plugin.Duration);
+  export const duration: (() => plugin.Duration) & plugin.CreateDurationType;
   export function isDuration(d?: any): d is plugin.Duration
 }
