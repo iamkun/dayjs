@@ -29,7 +29,11 @@ const expectations = [
   [21, 'm', '21 mínúta', 'fyrir 21 mínútu síðan', 'eftir 21 mínútu'],
   [21, 'h', '21 klukkustund', 'fyrir 21 klukkustund síðan', 'eftir 21 klukkustund'],
   [21, 'd', '21 dagur', 'fyrir 21 degi síðan', 'eftir 21 dag'],
-  [21, 'y', '21 ár', 'fyrir 21 ári síðan', 'eftir 21 ár']
+  [21, 'y', '21 ár', 'fyrir 21 ári síðan', 'eftir 21 ár'],
+  [11, 'm', '11 mínútur', 'fyrir 11 mínútum síðan', 'eftir 11 mínútur'],
+  [11, 'h', '11 klukkustundir', 'fyrir 11 klukkustundum síðan', 'eftir 11 klukkustundir'],
+  [11, 'd', '11 dagar', 'fyrir 11 dögum síðan', 'eftir 11 daga'],
+  [11, 'y', '11 ár', 'fyrir 11 árum síðan', 'eftir 11 ár']
 ]
 
 describe('moment compatibility', () => {
