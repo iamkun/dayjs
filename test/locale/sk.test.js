@@ -2,9 +2,13 @@ import moment from 'moment'
 import MockDate from 'mockdate'
 import dayjs from '../../src'
 import relativeTime from '../../src/plugin/relativeTime'
+import localizedFormat from '../../src/plugin/localizedFormat'
+import customParseFormat from '../../src/plugin/customParseFormat'
 import '../../src/locale/sk'
 
 dayjs.extend(relativeTime)
+dayjs.extend(localizedFormat)
+dayjs.extend(customParseFormat)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -49,4 +53,12 @@ it('RelativeTime: Time from X', () => {
     expect(dayjsDay.from(dayjsCompare, true))
       .toBe(momentDay.from(momentCompare, true))
   })
+})
+
+it('uses the genitive month in dates and the nominative for a standalone month', () => {
+  const date = dayjs('2025-03-15').locale('sk')
+  expect(date.format('LL')).toBe('15. marca 2025')
+  expect(date.format('D MMMM')).toBe('15 marca')
+  expect(date.format('MMMM')).toBe('marec')
+  expect(dayjs('15. marca 2025', 'D. MMMM YYYY', 'sk', true).format('YYYY-MM-DD')).toBe('2025-03-15')
 })
