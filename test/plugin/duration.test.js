@@ -211,6 +211,20 @@ test('Add duration', () => {
   expect(b.add(p).format('YYYY-MM-DD HH:mm:ss')).toBe('2024-03-02 01:01:01')
 })
 
+test('Add and subtract fractional-second durations without counting milliseconds twice', () => {
+  const start = dayjs('2023-01-01T00:00:00.000Z')
+  const elapsed = value => start.add(value).valueOf() - start.valueOf()
+
+  expect(elapsed(dayjs.duration('PT0.1S'))).toBe(100)
+  expect(elapsed(dayjs.duration({ seconds: 1.5 }))).toBe(1500)
+  expect(elapsed(dayjs.duration({ seconds: 0.75, milliseconds: 500 }))).toBe(1250)
+  expect(elapsed(dayjs.duration(1500))).toBe(1500)
+  expect(start.subtract(dayjs.duration('PT0.1S')).valueOf()).toBe(start.valueOf() - 100)
+  expect(
+    start.subtract(dayjs.duration({ seconds: 0.75, milliseconds: 500 })).valueOf()
+  ).toBe(start.valueOf() - 1250)
+})
+
 describe('Subtract', () => {
   const a = dayjs.duration(3, 'days')
   const b = dayjs.duration(2, 'days')
