@@ -18,7 +18,7 @@ export default (o, c, dayjs) => { // locale needed later
 
   // Render the date's month/weekday with the locale of the localeData owner
   const formatInLocale = (owner, instance, format) =>
-    instance.locale(owner.$locale().name).format(format)
+    instance.clone().locale(owner.$locale().name).format(format)
 
   const localeData = function () {
     return {
