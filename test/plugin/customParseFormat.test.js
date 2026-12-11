@@ -4,6 +4,8 @@ import dayjs from '../../src'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
+import '../../src/locale/ko'
+import '../../src/locale/ja'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import localizedFormats from '../../src/plugin/localizedFormat'
@@ -346,6 +348,15 @@ describe('meridiem locale', () => {
     const input = '2018-05-02 20:02:03'
     const date = dayjs(input).locale('zh-cn').format(format)
     expect(dayjs(date, format, 'zh-cn').format(format2)).toBe(input)
+  })
+  it('parses Korean afternoon meridiem starting at noon', () => {
+    const parseFormat = 'YYYY-MM-DD A h:mm:ss'
+    expect(dayjs('2025-11-18 오전 4:10:27', parseFormat, 'ko').hour()).toBe(4)
+    expect(dayjs('2025-11-18 오후 4:10:27', parseFormat, 'ko').hour()).toBe(16)
+  })
+  it('parses Japanese afternoon meridiem starting at noon', () => {
+    const input = '2025-11-18 午後 4:10:27'
+    expect(dayjs(input, 'YYYY-MM-DD A h:mm:ss', 'ja').hour()).toBe(16)
   })
 })
 
