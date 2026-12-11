@@ -79,7 +79,17 @@ const parseDate = (cfg) => {
     }
   }
 
-  return new Date(date) // everything else
+  const parsedDate = new Date(date) // everything else
+  if (typeof date === 'string' && parsedDate.toString() === C.INVALID_DATE_STRING) {
+    // Date only accepts expanded years in signed six-digit form, while
+    // format() emits years above 9999 unsigned, so retry in signed form
+    // to let such dates round-trip, e.g. 20222-02-02T00:00:00+00:00
+    const expandedYear = date.match(/^(\d{5,6})(-.*)$/)
+    if (expandedYear) {
+      return new Date(`+${Utils.s(expandedYear[1], 6, '0')}${expandedYear[2]}`)
+    }
+  }
+  return parsedDate
 }
 
 class Dayjs {
