@@ -3,7 +3,6 @@
 
 # IDE
 .idea
-.vscode
 
 # npm
 node_modules
@@ -22,3 +21,4 @@ locale.json
 
 #dev
 demo.js
+config.bat

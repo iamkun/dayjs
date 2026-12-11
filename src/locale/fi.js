@@ -64,6 +64,7 @@ const locale = {
     yy: relativeTimeFormatter
   },
   formats: {
+    S: 'D.M.',
     LT: 'HH.mm',
     LTS: 'HH.mm.ss',
     L: 'DD.MM.YYYY',
