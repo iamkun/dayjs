@@ -85,6 +85,15 @@ describe('Parse UTC ', () => {
     expect(dayjs.utc(d2).format()).toEqual(moment.utc(d2).format())
   })
 
+  it('Parse zoneless expanded year string as UTC', () => {
+    expect(dayjs.utc('20222-02-02T00:00:00').format())
+      .toEqual('20222-02-02T00:00:00Z')
+    expect(dayjs.utc('20222-02-02T00:00:00').valueOf())
+      .toBe(Date.UTC(20222, 1, 2))
+    expect(dayjs.utc('20222-02-02T11:12:13+05:00').format())
+      .toEqual('20222-02-02T06:12:13Z')
+  })
+
   it('Parse date string set utc in config', () => {
     const d = '2018-09-06T19:34:28Z'
     expect(dayjs(d, { utc: true }).format()).toEqual('2018-09-06T19:34:28Z')
