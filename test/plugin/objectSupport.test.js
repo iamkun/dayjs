@@ -126,6 +126,13 @@ describe('parse empty object', () => {
   })
 })
 
+it('defaults to the current month when only the day of the month is given', () => {
+  MockDate.set('2024-06-15T12:00:00Z')
+  expect(dayjs({ date: 10 }).format('YYYY-MM-DD')).toBe('2024-06-10')
+  expect(dayjs.utc({ day: 10, hour: 9 }).format(fmt)).toBe('2024-06-10 09:00:00.000')
+  expect(dayjs({ year: 2020, date: 10 }).format('YYYY-MM-DD')).toBe('2020-01-10')
+})
+
 it('Constructor from Object', () => {
   for (let i = 0; i < tests.length; i += 1) {
     expect(dayjs(tests[i][0]).format(fmt)).toBe(tests[i][1])
