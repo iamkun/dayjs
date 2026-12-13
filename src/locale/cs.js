@@ -52,8 +52,7 @@ const monthsFormat = 'ledna_února_března_dubna_května_června_července_srpna
 const monthsStandalone = 'leden_únor_březen_duben_květen_červen_červenec_srpen_září_říjen_listopad_prosinec'.split('_')
 
 // Czech uses the genitive month when a day number precedes it, e.g. "16. října 2026".
-// AdvancedFormat expands Do to a dotted day number before the month is formatted.
-const MONTHS_IN_FORMAT = /(?:D\.?|\b(?:[1-9]|[12]\d|3[01])\.)(\[[^[\]]*\]|\s)+MMMM?/
+const MONTHS_IN_FORMAT = /D\.?(\[[^[\]]*\]|\s)+MMMM?/
 
 const months = (dayjsInstance, format) => {
   if (MONTHS_IN_FORMAT.test(format)) {
@@ -74,6 +73,7 @@ const locale = {
   weekStart: 1,
   yearStart: 4,
   ordinal: n => `${n}.`,
+  dayOrdinalFormat: (n, ordinal) => (ordinal === `${n}.` ? 'D.' : ordinal),
   formats: {
     LT: 'H:mm',
     LTS: 'H:mm:ss',

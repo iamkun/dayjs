@@ -63,6 +63,7 @@ it('Format: month in a date uses the genitive case', () => {
   expect(d.format('LLL')).toBe('16. října 2026 0:00')
   expect(d.format('LLLL')).toBe('pátek 16. října 2026 0:00')
   expect(d.format('D. MMMM YYYY')).toBe('16. října 2026')
+  expect(d.format('DD MMMM')).toBe('16 října')
   expect(d.format('Do MMMM')).toBe('16. října')
   expect(dayjs('2026-10-01').format('Do MMMM')).toBe('1. října')
 })
@@ -73,4 +74,6 @@ it('Format: a standalone month stays in the nominative case', () => {
 
   expect(d.format('MMMM')).toBe('říjen')
   expect(d.format('MMMM YYYY')).toBe('říjen 2026')
+  expect(d.format('Q. [quarter:] MMMM YYYY')).toBe('4. quarter: říjen 2026')
+  expect(d.format('4. [quarter:] MMMM YYYY')).toBe('4. quarter: říjen 2026')
 })
