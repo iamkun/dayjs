@@ -4,7 +4,7 @@ import dayjs from '../../src'
 import relativeTime from '../../src/plugin/relativeTime'
 import localizedFormat from '../../src/plugin/localizedFormat'
 import customParseFormat from '../../src/plugin/customParseFormat'
-import '../../src/locale/sk'
+import sk from '../../src/locale/sk'
 
 dayjs.extend(relativeTime)
 dayjs.extend(localizedFormat)
@@ -61,4 +61,16 @@ it('uses the genitive month in dates and the nominative for a standalone month',
   expect(date.format('D MMMM')).toBe('15 marca')
   expect(date.format('MMMM')).toBe('marec')
   expect(dayjs('15. marca 2025', 'D. MMMM YYYY', 'sk', true).format('YYYY-MM-DD')).toBe('2025-03-15')
+})
+
+it('keeps the standalone months array on a direct locale import', () => {
+  expect(sk.months.slice(0, 3)).toEqual(['január', 'február', 'marec'])
+})
+
+it('round-trips December in strict and non-strict localized parsing', () => {
+  const date = dayjs('2025-12-15').locale('sk')
+  const formatted = date.format('LL')
+  expect(formatted).toBe('15. decembra 2025')
+  expect(dayjs(formatted, 'LL', 'sk', true).format('YYYY-MM-DD')).toBe('2025-12-15')
+  expect(dayjs(formatted, 'LL', 'sk').format('YYYY-MM-DD')).toBe('2025-12-15')
 })

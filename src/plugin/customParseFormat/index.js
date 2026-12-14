@@ -112,12 +112,14 @@ const expressions = {
     this.month = (matchIndex % 12) || matchIndex
   }],
   MMMM: [matchWord, function (input) {
-    const months = getLocalePart('months')
+    const names = getLocalePart('months')
+    const { monthsFormat } = locale
+    const months = monthsFormat ? names.concat(monthsFormat.f) : names
     const matchIndex = months.indexOf(input) + 1
     if (matchIndex < 1) {
       throw new Error()
     }
-    this.month = (matchIndex % 12) || matchIndex
+    this.month = ((matchIndex - 1) % 12) + 1
   }],
   Y: [matchSigned, addInput('year')],
   YY: [match2, function (input) {

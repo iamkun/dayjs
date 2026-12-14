@@ -295,7 +295,7 @@ class Dayjs {
         case 'MMM':
           return getShort(locale.monthsShort, $M, months, 3)
         case 'MMMM':
-          return getShort(months, $M)
+          return getShort(locale.monthsFormat || months, $M)
         case 'D':
           return this.$D
         case 'DD':
