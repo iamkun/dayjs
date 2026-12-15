@@ -17,17 +17,20 @@ export default (o, c, dayjs) => { // locale needed later
     l.formats[format] || t(l.formats[format.toUpperCase()])
 
   const localeData = function () {
+    const getInstanceFormat = (instance, format) =>
+      instance.clone().locale(this.$L).format(format)
     return {
       months: instance =>
-        (instance ? instance.format('MMMM') : getShort(this, 'months')),
+        (instance ? getInstanceFormat(instance, 'MMMM') : getShort(this, 'months')),
       monthsShort: instance =>
-        (instance ? instance.format('MMM') : getShort(this, 'monthsShort', 'months', 3)),
+        (instance ? getInstanceFormat(instance, 'MMM') : getShort(this, 'monthsShort', 'months', 3)),
       firstDayOfWeek: () => this.$locale().weekStart || 0,
-      weekdays: instance => (instance ? instance.format('dddd') : getShort(this, 'weekdays')),
+      weekdays: instance =>
+        (instance ? getInstanceFormat(instance, 'dddd') : getShort(this, 'weekdays')),
       weekdaysMin: instance =>
-        (instance ? instance.format('dd') : getShort(this, 'weekdaysMin', 'weekdays', 2)),
+        (instance ? getInstanceFormat(instance, 'dd') : getShort(this, 'weekdaysMin', 'weekdays', 2)),
       weekdaysShort: instance =>
-        (instance ? instance.format('ddd') : getShort(this, 'weekdaysShort', 'weekdays', 3)),
+        (instance ? getInstanceFormat(instance, 'ddd') : getShort(this, 'weekdaysShort', 'weekdays', 3)),
       longDateFormat: format => getLongDateFormat(this.$locale(), format),
       meridiem: this.$locale().meridiem,
       ordinal: this.$locale().ordinal
