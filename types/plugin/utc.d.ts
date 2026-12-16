@@ -16,4 +16,5 @@ declare module 'dayjs' {
   }
 
   export function utc(config?: ConfigType, format?: string, strict?: boolean): Dayjs
+  export function utc(config: ConfigType, format: string, locale: string, strict?: boolean): Dayjs
 }
