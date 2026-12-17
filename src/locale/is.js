@@ -24,7 +24,7 @@ function resolveTemplate(key, number, isFuture, withoutSuffix) {
     ? 0
     : suffixIndex
 
-  const keyShouldBeSingular = key.length === 2 && number % 10 === 1
+  const keyShouldBeSingular = key.length === 2 && number % 10 === 1 && number % 100 !== 11
 
   const correctedKey = keyShouldBeSingular ? key[0] : key
   const unitText = texts[correctedKey]
