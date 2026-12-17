@@ -149,6 +149,10 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 <a href="https://opencollective.com/bluelight" target="_blank">
   <img width="70" src="https://github.com/user-attachments/assets/5108c56e-9666-45a6-bd0d-9f4b26597987">
 </a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://opencollective.com/darkvps" target="_blank">
+  <img width="70" src="https://github.com/user-attachments/assets/803b9292-8bad-4f99-8e2e-8d9e492a5355">
+</a>
 
 
 ## Contributors
