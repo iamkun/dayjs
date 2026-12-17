@@ -83,13 +83,16 @@ Day.js, uluslararasılaştırma için büyük desteğe sahiptir.
 Ancak siz kullanmadığınız sürece bunların hiçbiri yapınıza dahil edilmeyecektir.
 
 ```javascript
-import 'dayjs/locale/es' // isteğe göre yükle
+import dayjs from 'dayjs'
+import 'dayjs/locale/tr'
+import 'dayjs/locale/zh-cn'
 
-dayjs.locale('tr') // yerel ayarı Türkçe olarak kullan
+dayjs.locale('tr')
+dayjs('2018-05-05').format('MMMM') // 'Mayıs'
 
 dayjs('2018-05-05')
   .locale('zh-cn')
-  .format() //belirli bir durum için Basitleştirilmiş Çince formatında görüntüleme
+  .format('MMMM') // '五月' (yalnızca bu örnek için)
 ```
 
 📚[Uluslararasılaştırma](https://day.js.org/docs/en/i18n/i18n)
