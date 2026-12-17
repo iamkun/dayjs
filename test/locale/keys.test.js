@@ -77,6 +77,7 @@ Locale.forEach((locale) => {
       const {
         LT,
         LTS,
+        S,
         L,
         LL,
         LLL,
@@ -96,6 +97,7 @@ Locale.forEach((locale) => {
         LTS: expect.any(String)
       }))
       expect(Object.keys(remainingFormats).length).toEqual(0)
+      if (S) expect(S).toEqual(expect.any(String))
       if (l) expect(l).toEqual(expect.any(String))
       if (ll) expect(ll).toEqual(expect.any(String))
       if (lll) expect(lll).toEqual(expect.any(String))
