@@ -51,7 +51,10 @@ export default (o, c, d) => {
     return [year, month, day, hour, minute, second].map(value => parseInt(value, 10))
   }
 
-  const allFinite = filled => filled.length > 5 && filled.slice(0, 6).every(Number.isFinite)
+  // Check each of the six indices explicitly: every() skips holes, so a
+  // missing part (an absent year, say) would otherwise pass the guard and
+  // turn the offset into NaN.
+  const allFinite = filled => [0, 1, 2, 3, 4, 5].every(i => Number.isFinite(filled[i]))
 
   const tzOffset = (timestamp, timezone) => {
     const filled = []

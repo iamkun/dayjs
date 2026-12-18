@@ -159,6 +159,13 @@ describe('formatToParts fallback (#3270)', () => {
     expect(dayjs(TS).tz(PARIS).format()).toBe(EXPECTED)
   })
 
+  it('falls back when formatToParts omits one of the parts', () => {
+    Intl.DateTimeFormat.prototype.formatToParts = function formatToParts(date) {
+      return realFormatToParts.call(this, date).filter(part => part.type !== 'year')
+    }
+    expect(dayjs(TS).tz(PARIS).format()).toBe(EXPECTED)
+  })
+
   it('throws a RangeError when no Intl path can resolve the offset', () => {
     const RealDateTimeFormat = Intl.DateTimeFormat
     Intl.DateTimeFormat = function DateTimeFormat() {
