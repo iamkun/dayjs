@@ -313,4 +313,18 @@ describe('Format', () => {
     const d = dayjs.duration(2, 'years')
     expect(d.format('YYY')).toBe('022')
   })
+
+  test('formats a negative duration with a single leading sign', () => {
+    expect(dayjs.duration(-90, 'minutes').format('HH:mm')).toBe('-01:30')
+    expect(dayjs.duration(-90, 'minutes').format('H:m')).toBe('-1:30')
+    expect(dayjs.duration(-1, 'days').format()).toBe('-0000-00-01T00:00:00')
+    expect(dayjs.duration(-500).format('SSS')).toBe('-500')
+    expect(dayjs.duration({ hours: -2, minutes: -5 }).format('HH:mm'))
+      .toBe('-02:05')
+  })
+
+  test('formats a positive duration without a sign', () => {
+    expect(dayjs.duration(90, 'minutes').format('HH:mm')).toBe('01:30')
+    expect(dayjs.duration(0).format('HH:mm:ss')).toBe('00:00:00')
+  })
 })
