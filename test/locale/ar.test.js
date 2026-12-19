@@ -61,18 +61,23 @@ it('Format meridiem with locale function', () => {
   }
 })
 
-it('uses the Arabic plural categories for relative time', () => {
-  const base = dayjs('2026-01-01')
-  const at = (count, unit) => base.add(count, unit).from(base, true)
-  expect(at(3, 'minute')).toBe('٣ دقائق')
-  expect(at(2, 'day')).toBe('يومان')
-  expect(at(3, 'day')).toBe('٣ أيام')
-  expect(at(11, 'day')).toBe('١١ يومًا')
-  expect(at(2, 'month')).toBe('شهران')
-  expect(at(100, 'year')).toBe('١٠٠ عام')
+it('matches moment for Arabic relative time', () => {
+  const counts = [2, 3, 11, 100]
+  const units = ['minute', 'hour', 'day', 'month', 'year']
+  counts.forEach((count) => {
+    units.forEach((unit) => {
+      const base = '2026-01-01'
+      const expected = moment(base).locale('ar').add(count, unit).from(moment(base).locale('ar'), true)
+      expect(dayjs(base).add(count, unit).from(dayjs(base), true)).toBe(expected)
+    })
+  })
 })
 
-it('uses the dual in the genitive case when a suffix is shown', () => {
-  const base = dayjs('2026-01-01')
-  expect(base.add(2, 'day').from(base)).toBe('بعد يومين')
+it('matches moment when a suffix is shown', () => {
+  const base = '2026-01-01'
+  const counts = [2, 3, 11]
+  counts.forEach((count) => {
+    const expected = moment(base).locale('ar').add(count, 'day').from(moment(base).locale('ar'))
+    expect(dayjs(base).add(count, 'day').from(dayjs(base))).toBe(expected)
+  })
 })
