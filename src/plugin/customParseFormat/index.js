@@ -245,8 +245,14 @@ export default (o, C, d) => {
       // use != to treat
       // input number 1410715640579 and format string '1410715640579' equal
       // eslint-disable-next-line eqeqeq
-      if (isStrict && date != this.format(format)) {
-        this.$d = new Date('')
+      // Date instances do not retain the input offset. Formatting a parsed
+      // date therefore uses the host offset and cannot validate Z/ZZ tokens.
+      if (isStrict && !format.includes('Z')) {
+        // use != to treat number input and its formatted string as equal
+        // eslint-disable-next-line eqeqeq
+        if (date != this.format(format)) {
+          this.$d = new Date('')
+        }
       }
       // reset global locale to make parallel unit test
       locale = {}
