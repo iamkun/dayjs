@@ -73,7 +73,12 @@ const locale = {
       other: '%d دقيقة'
     }),
     h: 'ساعة واحدة',
-    hh: '%d ساعات',
+    hh: (count, withoutSuffix) => plural(count, withoutSuffix, {
+      two: ['ساعتان', 'ساعتين'],
+      few: '%d ساعات',
+      many: '%d ساعة',
+      other: '%d ساعة'
+    }),
     d: 'يوم واحد',
     dd: (count, withoutSuffix) => plural(count, withoutSuffix, {
       two: ['يومان', 'يومين'],
