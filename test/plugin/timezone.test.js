@@ -568,6 +568,19 @@ describe('DST edge cases vs moment', () => {
       )
     })
   })
+
+  it('resolves the fall-back overlap the same way whatever the current date is', () => {
+    // d.tz used to seed its offset guess with the zone offset at "now", so an
+    // ambiguous wall time flipped between its two instants with the season.
+    const nows = ['2026-12-19T12:00:00.000Z', '2027-06-15T12:00:00.000Z']
+    const cases = [['2012-11-04 01:30', NY], ['2024-04-07 02:30', SYDNEY]]
+    nows.forEach((now) => {
+      MockDate.set(new Date(now))
+      cases.forEach(([s, zone]) => {
+        matchMoment(dayjs.tz(s, zone), moment.tz(s, zone))
+      })
+    })
+  })
 })
 
 it('does not throw for invalid Day.js values (regression #111.22)', () => {

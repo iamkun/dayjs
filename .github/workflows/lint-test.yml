@@ -1,7 +1,20 @@
 on:
   workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version for actions/setup-node
+        type: string
+        required: false
+        default: 'lts/*'
+      sonar:
+        description: Run the SonarQube Cloud scan after the tests
+        type: boolean
+        required: false
+        default: false
     secrets:
       CODECOV_TOKEN:
+        required: false
+      SONAR_TOKEN:
         required: false
 
 jobs:
@@ -10,10 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+        with:
+          # Full history for SonarQube (blame, new-code detection); shallow otherwise.
+          # '0' is quoted: a bare 0 is falsy and would fall through to 1.
+          fetch-depth: ${{ inputs.sonar && '0' || '1' }}
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: 'lts/*'
+          node-version: ${{ inputs.node-version }}
           cache: 'npm'
       - name: Install dependencies
         run: npm install
@@ -28,3 +45,8 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ env.CODECOV_TOKEN }}
+      - name: SonarQube Scan
+        if: inputs.sonar
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

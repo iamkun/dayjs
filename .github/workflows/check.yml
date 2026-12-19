@@ -8,5 +8,8 @@ on:
 jobs:
   check:
     uses: ./.github/workflows/lint-test.yml
+    with:
+      node-version: '24'
+      sonar: true
     secrets:
       inherit

@@ -1,4 +1,4 @@
-import { MIN, MS } from '../../constant'
+import { MILLISECONDS_A_DAY, MIN, MS } from '../../constant'
 
 const typeToPos = {
   year: 0,
@@ -135,7 +135,6 @@ export default (o, c, d) => {
   d.tz = function (input, arg1, arg2) {
     const parseFormat = arg2 && arg1
     const timezone = arg2 || arg1 || defaultTimezone
-    const previousOffset = tzOffset(+d(), timezone)
     if (typeof input !== 'string') {
       // timestamp number || js Date || Day.js
       return d(input).tz(timezone)
@@ -146,6 +145,9 @@ export default (o, c, d) => {
       ins.$x.$timezone = timezone
       return ins
     }
+    // Guess with the offset in force a day before the wall time, so an ambiguous
+    // fall-back time resolves to its earlier instant (as moment does) whatever today is.
+    const previousOffset = tzOffset(localTs - MILLISECONDS_A_DAY, timezone)
     const [targetTs, targetOffset] = fixOffset(localTs, previousOffset, timezone)
     const ins = d(targetTs).utcOffset(targetOffset)
     ins.$x.$timezone = timezone
