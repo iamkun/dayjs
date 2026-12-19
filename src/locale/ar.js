@@ -35,6 +35,23 @@ const fromArabComaRegex = /،/g
 const toArabNumeralsRegex = /\d/g
 const toArabComaRegex = /,/g
 
+const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
+
+// A count reaches these functions as the text postformat produced, which can be Arabic-Indic.
+const countOf = value => Number(String(value).replace(/[٠-٩]/g, digit => arabicDigits.indexOf(digit)))
+
+// CLDR Arabic categories: two (dual), few (3-10), many (11-99), other. One never reaches these
+// keys (the plugin uses the unit's singular entry) and zero falls back to the previous threshold,
+// so neither needs an entry here.
+const plural = (count, withoutSuffix, forms) => {
+  const number = countOf(count)
+  const mod100 = number % 100
+  if (number === 2) return withoutSuffix ? forms.two[0] : forms.two[1]
+  if (mod100 >= 3 && mod100 <= 10) return forms.few.replace('%d', count)
+  if (mod100 >= 11 && mod100 <= 99) return forms.many.replace('%d', count)
+  return forms.other.replace('%d', count)
+}
+
 const locale = {
   name: 'ar',
   weekdays: 'الأحد_الإثنين_الثلاثاء_الأربعاء_الخميس_الجمعة_السبت'.split('_'),
@@ -49,15 +66,35 @@ const locale = {
     past: 'منذ %s',
     s: 'ثانية واحدة',
     m: 'دقيقة واحدة',
-    mm: '%d دقائق',
+    mm: (count, withoutSuffix) => plural(count, withoutSuffix, {
+      two: ['دقيقتان', 'دقيقتين'],
+      few: '%d دقائق',
+      many: '%d دقيقة',
+      other: '%d دقيقة'
+    }),
     h: 'ساعة واحدة',
     hh: '%d ساعات',
     d: 'يوم واحد',
-    dd: '%d أيام',
+    dd: (count, withoutSuffix) => plural(count, withoutSuffix, {
+      two: ['يومان', 'يومين'],
+      few: '%d أيام',
+      many: '%d يومًا',
+      other: '%d يوم'
+    }),
     M: 'شهر واحد',
-    MM: '%d أشهر',
+    MM: (count, withoutSuffix) => plural(count, withoutSuffix, {
+      two: ['شهران', 'شهرين'],
+      few: '%d أشهر',
+      many: '%d شهرًا',
+      other: '%d شهر'
+    }),
     y: 'عام واحد',
-    yy: '%d أعوام'
+    yy: (count, withoutSuffix) => plural(count, withoutSuffix, {
+      two: ['عامان', 'عامين'],
+      few: '%d أعوام',
+      many: '%d عامًا',
+      other: '%d عام'
+    })
   },
   preparse(string) {
     return string
