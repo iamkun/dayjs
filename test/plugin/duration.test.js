@@ -328,6 +328,9 @@ describe('Format', () => {
     expect(dayjs.duration({ hours: 2, minutes: -30 }).format('H:m')).toBe('2:-30')
     // Total is -90 minutes; no single leading sign either.
     expect(dayjs.duration({ hours: -2, minutes: 30 }).format('H:m')).toBe('-2:30')
+    // Weeks count towards the sign even without a format token.
+    expect(dayjs.duration({ weeks: -1, days: 3 }).format('DD')).toBe('03')
+    expect(dayjs.duration({ weeks: 1, days: -3 }).format('D')).toBe('-3')
   })
 
   test('formats a positive duration without a sign', () => {

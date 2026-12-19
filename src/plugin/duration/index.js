@@ -182,7 +182,11 @@ class Duration {
       this.$d.seconds || 0,
       this.$d.milliseconds || 0
     ]
-    const mixedSign = components.some((c) => c > 0) && components.some((c) => c < 0)
+    // Weeks have no format token, but they still count towards the sign:
+    // { weeks: 1, days: -3 } is mixed-sign even though days is the only
+    // formatted component with a sign.
+    const signComponents = [...components, this.$d.weeks || 0]
+    const mixedSign = signComponents.some(c => c > 0) && signComponents.some(c => c < 0)
     const [years, months, days, hours, minutes, seconds, milliseconds] = mixedSign
       ? components
       : components.map(absolute)
