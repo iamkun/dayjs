@@ -135,7 +135,6 @@ export default (o, c, d) => {
   d.tz = function (input, arg1, arg2) {
     const parseFormat = arg2 && arg1
     const timezone = arg2 || arg1 || defaultTimezone
-    const previousOffset = tzOffset(+d(), timezone)
     if (typeof input !== 'string') {
       // timestamp number || js Date || Day.js
       return d(input).tz(timezone)
@@ -146,7 +145,13 @@ export default (o, c, d) => {
       ins.$x.$timezone = timezone
       return ins
     }
-    const [targetTs, targetOffset] = fixOffset(localTs, previousOffset, timezone)
+    // Seed the guess with the offset the zone has at the target wall-clock time,
+    // read as if it were UTC. An ambiguous local time (the hour that repeats when
+    // DST ends) then resolves to the offset in effect before the transition, which
+    // is the earlier of the two instants and what ECMAScript and moment do.
+    // Seeding with the offset at "now" made the answer depend on the current season.
+    const guessOffset = tzOffset(localTs, timezone)
+    const [targetTs, targetOffset] = fixOffset(localTs, guessOffset, timezone)
     const ins = d(targetTs).utcOffset(targetOffset)
     ins.$x.$timezone = timezone
     return ins
