@@ -168,14 +168,24 @@ class Duration {
     const str = formatStr || 'YYYY-MM-DDTHH:mm:ss'
     // Components of a negative duration are themselves negative; format
     // their absolute values and carry the sign once, at the front, so
-    // e.g. -90 minutes formats as '-01:30' rather than '-1:-30'.
-    const years = absolute(this.$d.years || 0)
-    const months = absolute(this.$d.months || 0)
-    const days = absolute(this.$d.days || 0)
-    const hours = absolute(this.$d.hours || 0)
-    const minutes = absolute(this.$d.minutes || 0)
-    const seconds = absolute(this.$d.seconds || 0)
-    const milliseconds = absolute(this.$d.milliseconds || 0)
+    // e.g. -90 minutes formats as '-01:30' rather than '-1:-30'. That
+    // only holds when every component shares the same sign: a mixed-sign
+    // duration such as { hours: 2, minutes: -30 } (90 minutes total)
+    // keeps its per-component signs ('2:-30'), since taking absolute
+    // values would describe a different duration ('2:30' = 150 minutes).
+    const components = [
+      this.$d.years || 0,
+      this.$d.months || 0,
+      this.$d.days || 0,
+      this.$d.hours || 0,
+      this.$d.minutes || 0,
+      this.$d.seconds || 0,
+      this.$d.milliseconds || 0
+    ]
+    const mixedSign = components.some((c) => c > 0) && components.some((c) => c < 0)
+    const [years, months, days, hours, minutes, seconds, milliseconds] = mixedSign
+      ? components
+      : components.map(absolute)
     const matches = {
       Y: years,
       YY: $u.s(years, 2, '0'),
@@ -193,7 +203,7 @@ class Duration {
       SSS: $u.s(milliseconds, 3, '0')
     }
     const result = str.replace(DURATION_REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
-    return this.$ms < 0 ? `-${result}` : result
+    return !mixedSign && this.$ms < 0 ? `-${result}` : result
   }
 
   as(unit) {

@@ -323,6 +323,13 @@ describe('Format', () => {
       .toBe('-02:05')
   })
 
+  test('keeps per-component signs for a mixed-sign duration', () => {
+    // Total is +90 minutes; absolute values would read as 150 minutes.
+    expect(dayjs.duration({ hours: 2, minutes: -30 }).format('H:m')).toBe('2:-30')
+    // Total is -90 minutes; no single leading sign either.
+    expect(dayjs.duration({ hours: -2, minutes: 30 }).format('H:m')).toBe('-2:30')
+  })
+
   test('formats a positive duration without a sign', () => {
     expect(dayjs.duration(90, 'minutes').format('HH:mm')).toBe('01:30')
     expect(dayjs.duration(0).format('HH:mm:ss')).toBe('00:00:00')
