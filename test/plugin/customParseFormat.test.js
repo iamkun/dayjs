@@ -104,6 +104,14 @@ it('timezone with no hour', () => {
   expect(dayjs(input, format).valueOf()).toBe(moment(input, format).valueOf())
 })
 
+it('accepts strict parsing with a numeric timezone offset', () => {
+  const input = '20241224 061500 +0600'
+  const format = 'YYYYMMDD HHmmss ZZ'
+  const result = dayjs(input, format, true)
+  expect(result.isValid()).toBe(true)
+  expect(result.toISOString()).toBe('2024-12-24T00:15:00.000Z')
+})
+
 describe('Timezone Offset', () => {
   it('timezone with 2-digit offset', () => {
     const input = '2020-12-01T20:00:00+09'
