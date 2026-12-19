@@ -166,23 +166,44 @@ class Duration {
 
   format(formatStr) {
     const str = formatStr || 'YYYY-MM-DDTHH:mm:ss'
+    // Components of a negative duration are themselves negative; format
+    // their absolute values and carry the sign once, at the front, so
+    // e.g. -90 minutes formats as '-01:30' rather than '-1:-30'. That
+    // only holds when every component shares the same sign: a mixed-sign
+    // duration such as { hours: 2, minutes: -30 } (90 minutes total)
+    // keeps its per-component signs ('2:-30'), since taking absolute
+    // values would describe a different duration ('2:30' = 150 minutes).
+    const components = [
+      this.$d.years || 0,
+      this.$d.months || 0,
+      this.$d.days || 0,
+      this.$d.hours || 0,
+      this.$d.minutes || 0,
+      this.$d.seconds || 0,
+      this.$d.milliseconds || 0
+    ]
+    const mixedSign = components.some((c) => c > 0) && components.some((c) => c < 0)
+    const [years, months, days, hours, minutes, seconds, milliseconds] = mixedSign
+      ? components
+      : components.map(absolute)
     const matches = {
-      Y: this.$d.years,
-      YY: $u.s(this.$d.years, 2, '0'),
-      YYYY: $u.s(this.$d.years, 4, '0'),
-      M: this.$d.months,
-      MM: $u.s(this.$d.months, 2, '0'),
-      D: this.$d.days,
-      DD: $u.s(this.$d.days, 2, '0'),
-      H: this.$d.hours,
-      HH: $u.s(this.$d.hours, 2, '0'),
-      m: this.$d.minutes,
-      mm: $u.s(this.$d.minutes, 2, '0'),
-      s: this.$d.seconds,
-      ss: $u.s(this.$d.seconds, 2, '0'),
-      SSS: $u.s(this.$d.milliseconds, 3, '0')
+      Y: years,
+      YY: $u.s(years, 2, '0'),
+      YYYY: $u.s(years, 4, '0'),
+      M: months,
+      MM: $u.s(months, 2, '0'),
+      D: days,
+      DD: $u.s(days, 2, '0'),
+      H: hours,
+      HH: $u.s(hours, 2, '0'),
+      m: minutes,
+      mm: $u.s(minutes, 2, '0'),
+      s: seconds,
+      ss: $u.s(seconds, 2, '0'),
+      SSS: $u.s(milliseconds, 3, '0')
     }
-    return str.replace(DURATION_REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
+    const result = str.replace(DURATION_REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
+    return !mixedSign && this.$ms < 0 ? `-${result}` : result
   }
 
   as(unit) {
