@@ -60,3 +60,19 @@ it('Format meridiem with locale function', () => {
     expect(hour.locale('ar').format('A')).toBe(`${meridiem}`)
   }
 })
+
+it('uses the Arabic plural categories for relative time', () => {
+  const base = dayjs('2026-01-01')
+  const at = (count, unit) => base.add(count, unit).from(base, true)
+  expect(at(3, 'minute')).toBe('٣ دقائق')
+  expect(at(2, 'day')).toBe('يومان')
+  expect(at(3, 'day')).toBe('٣ أيام')
+  expect(at(11, 'day')).toBe('١١ يومًا')
+  expect(at(2, 'month')).toBe('شهران')
+  expect(at(100, 'year')).toBe('١٠٠ عام')
+})
+
+it('uses the dual in the genitive case when a suffix is shown', () => {
+  const base = dayjs('2026-01-01')
+  expect(base.add(2, 'day').from(base)).toBe('بعد يومين')
+})
