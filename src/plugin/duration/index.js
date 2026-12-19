@@ -195,7 +195,10 @@ class Duration {
     if (pUnit === 'milliseconds') {
       base %= 1000
     } else if (pUnit === 'weeks') {
-      base = roundNumber(base / unitToMS[pUnit])
+      // Calendar months and years are not a fixed number of weeks. Use the
+      // explicit weeks component when present, otherwise derive weeks from
+      // the remaining day component.
+      base = this.$d.weeks || roundNumber(this.$d.days / 7)
     } else {
       base = this.$d[pUnit]
     }

@@ -263,6 +263,9 @@ describe('Days', () => {
 describe('Weeks', () => {
   expect(dayjs.duration(1000000000).weeks()).toBe(1)
   expect(dayjs.duration(1000000000).asWeeks().toFixed(2)).toBe('1.65')
+  expect(dayjs.duration('P1M').weeks()).toBe(0)
+  expect(dayjs.duration('P1Y').weeks()).toBe(0)
+  expect(dayjs.duration('P3W').weeks()).toBe(3)
 })
 
 describe('Month', () => {
