@@ -12,6 +12,8 @@ const locale = {
     switch (period) {
       case 'W':
         return `${number}週`
+      case 'Q':
+        return `${number}`
       default:
         return `${number}日`
     }
