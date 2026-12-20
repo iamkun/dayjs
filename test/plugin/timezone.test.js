@@ -298,6 +298,16 @@ describe('keepLocalTime', () => {
     expect(d.format()).toBe(m.format())
     expect(d.utcOffset()).toBe(m.utcOffset())
   })
+
+  it('keeps local time across DST transition when converting from UTC (#2162)', () => {
+    const beforeDst = dayjs('2022-03-13T01:59:59.123Z').utc().tz('America/Los_Angeles', true)
+    expect(beforeDst.format()).toBe('2022-03-13T01:59:59-08:00')
+    expect(beforeDst.millisecond()).toBe(123)
+
+    const afterDst = dayjs('2022-03-13T03:00:01.456Z').utc().tz('America/Los_Angeles', true)
+    expect(afterDst.format()).toBe('2022-03-13T03:00:01-07:00')
+    expect(afterDst.millisecond()).toBe(456)
+  })
 })
 
 describe('Get offsetName', () => {
