@@ -1,4 +1,4 @@
-import { MIN, MS } from '../../constant'
+import { MS } from '../../constant'
 
 const typeToPos = {
   year: 0,
@@ -94,21 +94,25 @@ export default (o, c, d) => {
 
   proto.tz = function (timezone = defaultTimezone, keepLocalTime) {
     if (!this.isValid()) return this
-    const oldOffset = this.utcOffset()
+    if (keepLocalTime) {
+      const localTs = d.utc(this.format('YYYY-MM-DD HH:mm:ss.SSS')).valueOf()
+      const [targetTs, targetOffset] = fixOffset(localTs, tzOffset(localTs, timezone), timezone)
+      const isTargetUTC = !Number(targetOffset)
+      let ins = d(targetTs, { locale: this.$L })
+      ins = isTargetUTC ? ins.utc() : ins.utcOffset(targetOffset)
+      ins.$x.$timezone = timezone
+      return ins
+    }
     const date = this.toDate()
     const target = date.toLocaleString('en-US', { timeZone: timezone })
     const offset = tzOffset(+date, timezone)
     const isUTC = !Number(offset)
     let ins
     if (isUTC) { // if utcOffset is 0, turn it to UTC mode
-      ins = this.utcOffset(0, keepLocalTime)
+      ins = this.utcOffset(0)
     } else {
       ins = d(target, { locale: this.$L }).$set(MS, this.$ms)
         .utcOffset(offset, true)
-      if (keepLocalTime) {
-        const newOffset = ins.utcOffset()
-        ins = ins.add(oldOffset - newOffset, MIN)
-      }
     }
     ins.$x.$timezone = timezone
     return ins
