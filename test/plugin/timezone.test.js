@@ -40,6 +40,19 @@ describe('Guess', () => {
 
 
 describe('Parse', () => {
+  it('uses the UTC calendar date for missing fields in dayjs.utc', () => {
+    MockDate.set('2024-01-01T00:30:00Z')
+    expect(dayjs.utc('12:45', 'HH:mm').format()).toBe('2024-01-01T12:45:00Z')
+    expect(dayjs.utc('15', 'DD').format('YYYY-MM-DD')).toBe('2024-01-15')
+    expect(dayjs.utc('02-29', 'MM-DD', true).format('YYYY-MM-DD')).toBe('2024-02-29')
+    expect(dayjs('12:45', 'HH:mm').format('YYYY-MM-DD')).toBe(dayjs().format('YYYY-MM-DD'))
+  })
+
+  it('keeps the UTC year when the local year has already advanced', () => {
+    MockDate.set('2024-12-31T23:30:00Z')
+    expect(dayjs.utc('12:45', 'HH:mm').format()).toBe('2024-12-31T12:45:00Z')
+  })
+
   it('parse target time string', () => {
     const newYork = dayjs.tz('2014-06-01 12:00', NY)
     const MnewYork = moment.tz('2014-06-01 12:00', NY)
