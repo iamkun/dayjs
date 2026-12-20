@@ -8,7 +8,7 @@ const match3 = /\d{3}/ // 000 - 999
 const match4 = /\d{4}/ // 0000 - 9999
 const match1to2 = /\d\d?/ // 0 - 99
 const matchSigned = /[+-]?\d+/ // -inf - inf
-const matchOffset = /[+-]\d\d:?(\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
+const matchOffset = /[+-]\d\d(?::?\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
 const matchWord = /\d*[^-_:/,()\s\d]+/ // Word
 
 let locale = {}
@@ -35,6 +35,7 @@ const addInput = function (property) {
 const zoneExpressions = [matchOffset, function (input) {
   const zone = this.zone || (this.zone = {})
   zone.offset = offsetFromString(input)
+  zone.token = input
 }]
 
 const getLocalePart = (name) => {
@@ -178,9 +179,26 @@ function makeParser(format) {
   }
 }
 
+const formatStrict = (instance, format, zone) => {
+  if (!zone) return instance.format(format)
+  const offsetDate = new Date(instance.$d.getTime() - (zone.offset * 60 * 1000))
+  const ins = instance.clone()
+  ins.$y = offsetDate.getUTCFullYear()
+  ins.$M = offsetDate.getUTCMonth()
+  ins.$D = offsetDate.getUTCDate()
+  ins.$W = offsetDate.getUTCDay()
+  ins.$H = offsetDate.getUTCHours()
+  ins.$m = offsetDate.getUTCMinutes()
+  ins.$s = offsetDate.getUTCSeconds()
+  ins.$ms = offsetDate.getUTCMilliseconds()
+  return ins.format(format.replace(/(\[[^\]]*\])|ZZ?/g, (_, a) => a || `[${zone.token}]`))
+}
+
 const parseFormattedInput = (input, format, utc, dayjs) => {
   try {
-    if (['x', 'X'].indexOf(format) > -1) return new Date((format === 'X' ? 1000 : 1) * input)
+    if (['x', 'X'].indexOf(format) > -1) {
+      return { date: new Date((format === 'X' ? 1000 : 1) * input) }
+    }
     const parser = makeParser(format)
     const {
       year, month, day, hours, minutes, seconds, milliseconds, zone, week
@@ -197,19 +215,22 @@ const parseFormattedInput = (input, format, utc, dayjs) => {
     const s = seconds || 0
     const ms = milliseconds || 0
     if (zone) {
-      return new Date(Date.UTC(y, M, d, h, m, s, ms + (zone.offset * 60 * 1000)))
+      return {
+        date: new Date(Date.UTC(y, M, d, h, m, s, ms + (zone.offset * 60 * 1000))),
+        zone
+      }
     }
     if (utc) {
-      return new Date(Date.UTC(y, M, d, h, m, s, ms))
+      return { date: new Date(Date.UTC(y, M, d, h, m, s, ms)) }
     }
     let newDate
     newDate = new Date(y, M, d, h, m, s, ms)
     if (week) {
       newDate = dayjs(newDate).week(week).toDate()
     }
-    return newDate
+    return { date: newDate }
   } catch (e) {
-    return new Date('') // Invalid Date
+    return { date: new Date('') } // Invalid Date
   }
 }
 
@@ -239,20 +260,15 @@ export default (o, C, d) => {
       if (!isStrictWithoutLocale && pl) {
         locale = d.Ls[pl]
       }
-      this.$d = parseFormattedInput(date, format, utc, d)
+      const parsed = parseFormattedInput(date, format, utc, d)
+      this.$d = parsed.date
       this.init()
       if (pl && pl !== true) this.$L = this.locale(pl).$L
       // use != to treat
       // input number 1410715640579 and format string '1410715640579' equal
       // eslint-disable-next-line eqeqeq
-      // Date instances do not retain the input offset. Formatting a parsed
-      // date therefore uses the host offset and cannot validate Z/ZZ tokens.
-      if (isStrict && !format.includes('Z')) {
-        // use != to treat number input and its formatted string as equal
-        // eslint-disable-next-line eqeqeq
-        if (date != this.format(format)) {
-          this.$d = new Date('')
-        }
+      if (isStrict && date != formatStrict(this, format, parsed.zone)) {
+        this.$d = new Date('')
       }
       // reset global locale to make parallel unit test
       locale = {}
