@@ -1,4 +1,4 @@
-import { t } from '../localizedFormat/utils'
+import { englishFormats, t } from '../localizedFormat/utils'
 
 export default (o, c, dayjs) => { // locale needed later
   const proto = c.prototype
@@ -13,8 +13,10 @@ export default (o, c, dayjs) => { // locale needed later
     return result.map((_, index) => (result[(index + (weekStart || 0)) % 7]))
   }
   const getDayjsLocaleObject = () => dayjs.Ls[dayjs.locale()]
-  const getLongDateFormat = (l, format) =>
-    l.formats[format] || t(l.formats[format.toUpperCase()])
+  const getLongDateFormat = ({ formats = {} }, format) => {
+    const upper = format.toUpperCase()
+    return formats[format] || englishFormats[format] || t(formats[upper] || englishFormats[upper])
+  }
 
   const localeData = function () {
     return {

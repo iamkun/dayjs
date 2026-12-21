@@ -117,3 +117,18 @@ it('ordinal', () => {
   expect(typeof dayjs().localeData().ordinal).toEqual('function')
   dayjs.locale('en')
 })
+
+it('falls back to English for missing long date formats', () => {
+  const previous = dayjs.locale()
+  try {
+    dayjs.locale({ name: 'no-formats' })
+    expect(dayjs.localeData().longDateFormat('LL')).toBe('MMMM D, YYYY')
+    dayjs.locale({ name: 'partial-formats', formats: { L: 'DD/MM/YYYY' } })
+    const data = dayjs().localeData()
+    expect(data.longDateFormat('l')).toBe('D/M/YYYY')
+    expect(data.longDateFormat('ll')).toBe('MMM D, YYYY')
+    expect(data.longDateFormat('LT')).toBe('h:mm A')
+  } finally {
+    dayjs.locale(previous)
+  }
+})
