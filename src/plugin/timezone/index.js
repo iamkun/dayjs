@@ -96,12 +96,12 @@ export default (o, c, d) => {
     if (!this.isValid()) return this
     if (keepLocalTime) {
       const localTs = d.utc(this.format('YYYY-MM-DD HH:mm:ss.SSS')).valueOf()
-      const [targetTs, targetOffset] = fixOffset(localTs, tzOffset(localTs, timezone), timezone)
-      const isTargetUTC = !Number(targetOffset)
-      let ins = d(targetTs, { locale: this.$L })
-      ins = isTargetUTC ? ins.utc() : ins.utcOffset(targetOffset)
-      ins.$x.$timezone = timezone
-      return ins
+      const [targetTs] = fixOffset(
+        localTs,
+        tzOffset(localTs - (24 * 60 * 60 * 1000), timezone),
+        timezone
+      )
+      return d(targetTs, { locale: this.$L }).tz(timezone)
     }
     const date = this.toDate()
     const target = date.toLocaleString('en-US', { timeZone: timezone })

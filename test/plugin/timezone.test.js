@@ -591,3 +591,10 @@ it('does not throw for invalid string in d.tz()', () => {
   expect(() => dayjs.tz('invalid', 'Europe/Skopje')).not.toThrow()
   expect(dayjs.tz('invalid', 'Europe/Skopje').isValid()).toBe(false)
 })
+
+it('preserves wall clock and earlier overlap offset in keepLocalTime across host DST', () => {
+  expect(dayjs.utc('2026-03-07 23:00').tz('America/Los_Angeles', true).format())
+    .toBe('2026-03-07T23:00:00-08:00')
+  expect(dayjs('2026-10-25T00:45:00Z').tz('Europe/Berlin').startOf('hour').format())
+    .toBe('2026-10-25T02:00:00+02:00')
+})
