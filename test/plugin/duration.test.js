@@ -313,4 +313,10 @@ describe('Format', () => {
     const d = dayjs.duration(2, 'years')
     expect(d.format('YYY')).toBe('022')
   })
+
+  test('formats negative durations with a single leading minus', () => {
+    expect(dayjs.duration(-3661001).format('HH:mm:ss.SSS')).toBe('-01:01:01.001')
+    expect(dayjs.duration({ years: -1, months: -2, days: -3 }).format('YYYY-MM-DD'))
+      .toBe('-0001-02-03')
+  })
 })
