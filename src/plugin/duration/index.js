@@ -166,23 +166,27 @@ class Duration {
 
   format(formatStr) {
     const str = formatStr || 'YYYY-MM-DDTHH:mm:ss'
+    const units = ['years', 'months', 'days', 'hours', 'minutes', 'seconds', 'milliseconds']
+    const negative = units.some(unit => isNegative(this.$d[unit]))
+    const abs = unit => (this.$d[unit] ? absolute(this.$d[unit]) : this.$d[unit])
     const matches = {
-      Y: this.$d.years,
-      YY: $u.s(this.$d.years, 2, '0'),
-      YYYY: $u.s(this.$d.years, 4, '0'),
-      M: this.$d.months,
-      MM: $u.s(this.$d.months, 2, '0'),
-      D: this.$d.days,
-      DD: $u.s(this.$d.days, 2, '0'),
-      H: this.$d.hours,
-      HH: $u.s(this.$d.hours, 2, '0'),
-      m: this.$d.minutes,
-      mm: $u.s(this.$d.minutes, 2, '0'),
-      s: this.$d.seconds,
-      ss: $u.s(this.$d.seconds, 2, '0'),
-      SSS: $u.s(this.$d.milliseconds, 3, '0')
+      Y: abs('years'),
+      YY: $u.s(abs('years'), 2, '0'),
+      YYYY: $u.s(abs('years'), 4, '0'),
+      M: abs('months'),
+      MM: $u.s(abs('months'), 2, '0'),
+      D: abs('days'),
+      DD: $u.s(abs('days'), 2, '0'),
+      H: abs('hours'),
+      HH: $u.s(abs('hours'), 2, '0'),
+      m: abs('minutes'),
+      mm: $u.s(abs('minutes'), 2, '0'),
+      s: abs('seconds'),
+      ss: $u.s(abs('seconds'), 2, '0'),
+      SSS: $u.s(abs('milliseconds'), 3, '0')
     }
-    return str.replace(DURATION_REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
+    const result = str.replace(DURATION_REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
+    return negative ? `-${result}` : result
   }
 
   as(unit) {
