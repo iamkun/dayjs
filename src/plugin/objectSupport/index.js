@@ -19,7 +19,8 @@ export default (o, c, dayjs) => {
       })
       const d = $d.day || ((!$d.year && !($d.month >= 0)) ? now.date() : 1)
       const y = $d.year || now.year()
-      const M = $d.month >= 0 ? $d.month : ((!$d.year && !$d.day) ? now.month() : 0)// eslint-disable-line no-nested-ternary,max-len
+      const defaultMonth = $d.year ? 0 : now.month()
+      const M = $d.month >= 0 ? $d.month : defaultMonth
       const h = $d.hour || 0
       const m = $d.minute || 0
       const s = $d.second || 0
