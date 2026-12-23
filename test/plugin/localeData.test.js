@@ -117,3 +117,14 @@ it('ordinal', () => {
   expect(typeof dayjs().localeData().ordinal).toEqual('function')
   dayjs.locale('en')
 })
+
+it('Instance localeData names for a date use the localeData locale', () => {
+  const monday = dayjs('2024-01-01').locale('en')
+  const french = monday.locale('fr').localeData()
+  expect(french.months(monday)).toBe('janvier')
+  expect(french.monthsShort(monday)).toBe(french.monthsShort()[0])
+  expect(french.weekdays(monday)).toBe('lundi')
+  expect(french.weekdaysShort(monday)).toBe(french.weekdaysShort()[1])
+  expect(french.weekdaysMin(monday)).toBe(french.weekdaysMin()[1])
+  expect(monday.locale()).toBe('en')
+})

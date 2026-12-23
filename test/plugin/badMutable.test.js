@@ -3,12 +3,15 @@ import moment from 'moment'
 import dayjs from '../../src'
 import badMutable from '../../src/plugin/badMutable'
 import dayOfYear from '../../src/plugin/dayOfYear'
+import localeData from '../../src/plugin/localeData'
 import weekOfYear from '../../src/plugin/weekOfYear'
+import '../../src/locale/fr'
 import '../../src/locale/zh-cn'
 
 dayjs.extend(badMutable)
 dayjs.extend(dayOfYear)
 dayjs.extend(weekOfYear)
+dayjs.extend(localeData)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -202,4 +205,12 @@ it('WeekOfYear get week won\'t change instance', () => {
   const format = d.format()
   d.week()
   expect(d.format()).toBe(format)
+})
+
+it('localeData names for a date won\'t change the date\'s locale', () => {
+  const date = dayjs('2024-01-01').locale('en')
+  const french = dayjs('2024-01-01').locale('fr').localeData()
+  expect(french.months(date)).toBe('janvier')
+  expect(french.weekdays(date)).toBe('lundi')
+  expect(date.locale()).toBe('en')
 })
