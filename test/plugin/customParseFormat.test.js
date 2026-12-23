@@ -1,6 +1,7 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import '../../src/locale/fr'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
@@ -281,6 +282,17 @@ it('correctly parse ordinal', () => {
     .toBe(momentCN.format(displayFormatWithLocale))
   expect(dayjsCN.locale())
     .toBe(momentCN.locale())
+})
+
+it('parse ordinal without a suffix', () => {
+  const input = '7 марта 2019'
+  const format = 'Do MMMM YYYY'
+  expect(dayjs(input, format, 'ru').format('YYYY-MM-DD')).toBe('2019-03-07')
+  expect(dayjs(input, format, 'ru').valueOf())
+    .toBe(moment(input, format, 'ru').valueOf())
+  expect(dayjs('7 mars 2019', format, 'fr').format('YYYY-MM-DD')).toBe('2019-03-07')
+  expect(dayjs('123 March 2019', format).valueOf())
+    .toBe(moment('123 March 2019', format).valueOf())
 })
 
 describe('month function locale', () => {
