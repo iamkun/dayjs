@@ -80,13 +80,15 @@ export default (option, Dayjs, dayjs) => {
       }
       return oldUtcOffset.call(this)
     }
+    let inputWasString = false
     if (typeof input === 'string') {
       input = offsetFromString(input)
       if (input === null) {
         return this
       }
+      inputWasString = true
     }
-    const offset = Math.abs(input) <= 16 ? input * 60 : input
+    const offset = !inputWasString && Math.abs(input) <= 16 ? input * 60 : input
 
     if (offset === 0) {
       return this.utc(keepLocalTime)

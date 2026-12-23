@@ -282,6 +282,28 @@ describe('UTC Offset', () => {
     expect(daysJS.utcOffset()).toEqual(momentJS.utcOffset())
   })
 
+  it('get utc offset with a minutes-only string value, format: HH:mm', () => {
+    const time = '2021-02-28 19:40:10'
+    const minutesOffset = 15
+    const daysJS = dayjs(time).utc().utcOffset(`+00:${minutesOffset}`, true)
+    const momentJS = moment(time).utc(true).utcOffset(`+00:${minutesOffset}`, true)
+
+    expect(daysJS.toISOString()).toEqual(momentJS.toISOString())
+    expect(daysJS.utcOffset()).toEqual(minutesOffset)
+    expect(daysJS.utcOffset()).toEqual(momentJS.utcOffset())
+  })
+
+  it('get utc offset with a negative minutes-only string value, format: HH:mm', () => {
+    const time = '2021-02-28 19:40:10'
+    const minutesOffset = -15
+    const daysJS = dayjs(time).utc().utcOffset(`-00:${Math.abs(minutesOffset)}`, true)
+    const momentJS = moment(time).utc(true).utcOffset(`-00:${Math.abs(minutesOffset)}`, true)
+
+    expect(daysJS.toISOString()).toEqual(momentJS.toISOString())
+    expect(daysJS.utcOffset()).toEqual(minutesOffset)
+    expect(daysJS.utcOffset()).toEqual(momentJS.utcOffset())
+  })
+
   it('get utc offset with an invalid string value, value: random', () => {
     const time = '2021-02-28 19:40:10'
     const daysJS = dayjs(time, { utc: true }).utc(true).utcOffset('random')
