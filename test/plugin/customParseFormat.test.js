@@ -332,6 +332,19 @@ describe('Array format support', () => {
     const format = ['YYYY', 'MM', 'YYYY MMMM DD']
     expect(dayjs(input, format, 'zh-cn', true).format('YYYY MMMM DD')).toBe(input)
   })
+  it('does not mutate the passed array of formats', () => {
+    const input = '22.11.2022'
+    const formats = ['DD-MM-YYYY', 'DD.MM.YYYY']
+    const d = dayjs(input, formats)
+    expect(d.isValid()).toBe(true)
+    expect(d.format('YYYY-MM-DD')).toBe('2022-11-22')
+    expect(Object.keys(formats)).toEqual(['0', '1'])
+
+    const frozenFormats = Object.freeze(['DD-MM-YYYY', 'DD.MM.YYYY'])
+    const dFrozen = dayjs(input, frozenFormats)
+    expect(dFrozen.isValid()).toBe(true)
+    expect(dFrozen.format('YYYY-MM-DD')).toBe('2022-11-22')
+  })
 })
 
 describe('meridiem locale', () => {
