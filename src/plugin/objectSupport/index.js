@@ -17,7 +17,8 @@ export default (o, c, dayjs) => {
       Object.keys(date).forEach((k) => {
         $d[prettyUnit(k)] = date[k]
       })
-      const d = $d.day || ((!$d.year && !($d.month >= 0)) ? now.date() : 1)
+      const defaultDay = (!$d.year && !($d.month >= 0)) ? now.date() : 1
+      const d = $d.day === 0 ? 0 : ($d.day || defaultDay)
       const y = $d.year || now.year()
       const M = $d.month >= 0 ? $d.month : ((!$d.year && !$d.day) ? now.month() : 0)// eslint-disable-line no-nested-ternary,max-len
       const h = $d.hour || 0
