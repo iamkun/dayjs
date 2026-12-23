@@ -12,17 +12,12 @@ export default (o, c) => { // locale needed later
 
     const utils = this.$utils()
     const str = formatStr || FORMAT_DEFAULT
-    const result = str.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S/g, (match, _, offset) => {
+    const result = str.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S/g, (match) => {
       switch (match) {
         case 'Q':
           return Math.ceil((this.$M + 1) / 3)
-        case 'Do': {
-          const ordinal = locale.ordinal(this.$D)
-          if (locale.dayOrdinalFormat && str[offset - 1] !== 'D') {
-            return locale.dayOrdinalFormat(this.$D, ordinal)
-          }
-          return ordinal
-        }
+        case 'Do':
+          return locale.ordinal(this.$D)
         case 'gggg':
           return this.weekYear()
         case 'GGGG':

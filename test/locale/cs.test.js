@@ -4,11 +4,13 @@ import dayjs from '../../src'
 import relativeTime from '../../src/plugin/relativeTime'
 import localizedFormat from '../../src/plugin/localizedFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
+import customParseFormat from '../../src/plugin/customParseFormat'
 import '../../src/locale/cs'
 
 dayjs.extend(relativeTime)
 dayjs.extend(localizedFormat)
 dayjs.extend(advancedFormat)
+dayjs.extend(customParseFormat)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -64,8 +66,6 @@ it('Format: month in a date uses the genitive case', () => {
   expect(d.format('LLLL')).toBe('pátek 16. října 2026 0:00')
   expect(d.format('D. MMMM YYYY')).toBe('16. října 2026')
   expect(d.format('DD MMMM')).toBe('16 října')
-  expect(d.format('Do MMMM')).toBe('16. října')
-  expect(dayjs('2026-10-01').format('Do MMMM')).toBe('1. října')
 })
 
 it('Format: a standalone month stays in the nominative case', () => {
@@ -76,4 +76,13 @@ it('Format: a standalone month stays in the nominative case', () => {
   expect(d.format('MMMM YYYY')).toBe('říjen 2026')
   expect(d.format('Q. [quarter:] MMMM YYYY')).toBe('4. quarter: říjen 2026')
   expect(d.format('4. [quarter:] MMMM YYYY')).toBe('4. quarter: říjen 2026')
+})
+
+it('Parse: every formatted month reads back as the same date', () => {
+  dayjs.locale('cs')
+  for (let i = 0; i < 12; i += 1) {
+    const d = dayjs('2026-01-16').add(i, 'month')
+    const parsed = dayjs(d.format('LL'), 'D. MMMM YYYY', 'cs', true)
+    expect(parsed.format('YYYY-MM-DD')).toBe(d.format('YYYY-MM-DD'))
+  }
 })

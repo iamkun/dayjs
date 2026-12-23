@@ -73,7 +73,6 @@ const locale = {
   weekStart: 1,
   yearStart: 4,
   ordinal: n => `${n}.`,
-  dayOrdinalFormat: (n, ordinal) => (ordinal === `${n}.` ? 'D.' : ordinal),
   formats: {
     LT: 'H:mm',
     LTS: 'H:mm:ss',
