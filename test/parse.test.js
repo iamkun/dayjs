@@ -47,6 +47,16 @@ describe('Parse', () => {
     expect(dayjs(time).valueOf()).toBe(moment(time).valueOf())
   })
 
+  it('String with a year with 5 digits round-trips through format()', () => {
+    const d = dayjs('20222-02-02')
+    expect(d.isValid()).toBe(true)
+    expect(d.year()).toBe(20222)
+    expect(dayjs(d.format()).valueOf()).toBe(d.valueOf())
+    expect(dayjs('20222-02-02T11:12:13+05:00').toISOString())
+      .toBe('+020222-02-02T06:12:13.000Z')
+    expect(dayjs('123456-02-02T11:12:13Z').year()).toBe(123456)
+  })
+
   it('String RFC 2822, time and zone', () => {
     const time = 'Mon, 11 Feb 2019 09:46:50 GMT+1'
     const expected = '2019-02-11T08:46:50.000Z'
