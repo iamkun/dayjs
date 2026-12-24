@@ -147,8 +147,12 @@ class Dayjs {
     const isStartOf = !Utils.u(startOf) ? startOf : true
     const unit = Utils.p(units)
     const instanceFactory = (d, m) => {
-      const ins = Utils.w(this.$u ?
-        Date.UTC(this.$y, m, d) : new Date(this.$y, m, d), this)
+      // Date.UTC and new Date read years 0 to 99 as 1900 to 1999,
+      // so build the date in a modern year and set the year separately
+      const date = this.$u ? new Date(Date.UTC(2000, m, d)) : new Date(2000, m, d)
+      if (this.$u) date.setUTCFullYear(this.$y, m, d)
+      else date.setFullYear(this.$y, m, d)
+      const ins = Utils.w(date, this)
       return isStartOf ? ins : ins.endOf(C.D)
     }
     const instanceFactorySet = (method, slice) => {
