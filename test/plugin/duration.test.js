@@ -313,4 +313,28 @@ describe('Format', () => {
     const d = dayjs.duration(2, 'years')
     expect(d.format('YYY')).toBe('022')
   })
+
+  test('formats a negative duration with a single leading sign', () => {
+    expect(dayjs.duration(-90, 'minutes').format('HH:mm')).toBe('-01:30')
+    expect(dayjs.duration(-90, 'minutes').format('H:m')).toBe('-1:30')
+    expect(dayjs.duration(-1, 'days').format()).toBe('-0000-00-01T00:00:00')
+    expect(dayjs.duration(-500).format('SSS')).toBe('-500')
+    expect(dayjs.duration({ hours: -2, minutes: -5 }).format('HH:mm'))
+      .toBe('-02:05')
+  })
+
+  test('keeps per-component signs for a mixed-sign duration', () => {
+    // Total is +90 minutes; absolute values would read as 150 minutes.
+    expect(dayjs.duration({ hours: 2, minutes: -30 }).format('H:m')).toBe('2:-30')
+    // Total is -90 minutes; no single leading sign either.
+    expect(dayjs.duration({ hours: -2, minutes: 30 }).format('H:m')).toBe('-2:30')
+    // Weeks count towards the sign even without a format token.
+    expect(dayjs.duration({ weeks: -1, days: 3 }).format('DD')).toBe('03')
+    expect(dayjs.duration({ weeks: 1, days: -3 }).format('D')).toBe('-3')
+  })
+
+  test('formats a positive duration without a sign', () => {
+    expect(dayjs.duration(90, 'minutes').format('HH:mm')).toBe('01:30')
+    expect(dayjs.duration(0).format('HH:mm:ss')).toBe('00:00:00')
+  })
 })
