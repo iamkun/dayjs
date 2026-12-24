@@ -6,7 +6,7 @@ export default (o, c, d) => {
     const oldParse = proto.parse
     proto.parse = function (cfg) {
       const { date } = cfg
-      if (typeof date === 'string' && date.length === 13) {
+      if (typeof date === 'string' && date.length === 13 && /^[+-]?\d+$/.test(date)) {
         console.warn(`To parse a Unix timestamp like ${date}, you should pass it as a Number. https://day.js.org/docs/en/parse/unix-timestamp-milliseconds`)
       }
       if (typeof date === 'number' && String(date).length === 4) {
