@@ -186,11 +186,14 @@ const parseFormattedInput = (input, format, utc, dayjs) => {
       year, month, day, hours, minutes, seconds, milliseconds, zone, week
     } = parser(input)
     const now = new Date()
-    const d = day || ((!year && !month) ? now.getDate() : 1)
-    const y = year || now.getFullYear()
-    let M = 0
-    if (!(year && !month)) {
-      M = month > 0 ? month - 1 : now.getMonth()
+    let d = day || 1
+    if (!day && !year && !month) {
+      d = utc ? now.getUTCDate() : now.getDate()
+    }
+    const y = year || (utc ? now.getUTCFullYear() : now.getFullYear())
+    let M = month > 0 ? month - 1 : 0
+    if (!year && !month) {
+      M = utc ? now.getUTCMonth() : now.getMonth()
     }
     const h = hours || 0
     const m = minutes || 0
