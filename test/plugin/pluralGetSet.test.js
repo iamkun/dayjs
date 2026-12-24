@@ -2,6 +2,8 @@ import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
 import pluralGetSet from '../../src/plugin/pluralGetSet'
+import isoWeek from '../../src/plugin/isoWeek'
+import quarterOfYear from '../../src/plugin/quarterOfYear'
 
 dayjs.extend(pluralGetSet)
 const warnBackup = global.console.warn
@@ -125,4 +127,22 @@ it('Set Month and Year in last day of month', () => {
   expect(setYear.months()).toBe(1)
   expect(origin2.dates()).toBe(29)
   expect(setYear.dates()).toBe(28)
+})
+
+it('supports isoWeeks when isoWeek is loaded after pluralGetSet', () => {
+  const date = dayjs('2024-05-15')
+  expect(date.isoWeeks).toBeUndefined()
+  dayjs.extend(isoWeek)
+
+  expect(date.isoWeeks()).toBe(date.isoWeek())
+  expect(date.isoWeeks(1).valueOf()).toBe(date.isoWeek(1).valueOf())
+})
+
+it('supports quarters when quarterOfYear is loaded after pluralGetSet', () => {
+  const date = dayjs('2024-05-15')
+  expect(date.quarters).toBeUndefined()
+  dayjs.extend(quarterOfYear)
+
+  expect(date.quarters()).toBe(date.quarter())
+  expect(date.quarters(4).valueOf()).toBe(date.quarter(4).valueOf())
 })
