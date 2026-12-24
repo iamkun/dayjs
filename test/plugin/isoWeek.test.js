@@ -44,6 +44,11 @@ it('isoWeekday', () => {
   }
 })
 
+it('only maps Sunday to ISO weekday 7', () => {
+  expect(dayjs(null).isoWeekday()).toBeNaN()
+  expect(dayjs('2020-03-01').isoWeekday()).toBe(7)
+})
+
 it('isoWeek of year', () => {
   expect(dayjs().isoWeek(1).isoWeek()).toBe(1)
   expect(dayjs().isoWeek(27).isoWeek()).toBe(27)
