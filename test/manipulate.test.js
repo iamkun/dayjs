@@ -39,6 +39,24 @@ describe('StartOf EndOf', () => {
       })
     })
   })
+
+  it('StartOf EndOf years 0 to 99', () => {
+    const format = 'YYYY-MM-DD HH:mm:ss.SSS'
+    const testDate = ['2028-02-15 10:20:30.123', '2028-02-29 10:20:30.123', '2028-12-31 23:59:59.999']
+    const testYear = [0, 1, 50, 99]
+    const testUnit = ['year', 'month', 'week', 'day']
+    testDate.forEach((d) => {
+      testYear.forEach((y) => {
+        testUnit.forEach((u) => {
+          expect(dayjs(d).year(y).startOf(u).format(format))
+            .toBe(moment(d).year(y).startOf(u).format(format))
+          expect(dayjs(d).year(y).endOf(u).format(format))
+            .toBe(moment(d).year(y).endOf(u).format(format))
+        })
+        expect(dayjs(d).year(y).daysInMonth()).toBe(moment(d).year(y).daysInMonth())
+      })
+    })
+  })
 })
 
 
