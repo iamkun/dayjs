@@ -398,3 +398,9 @@ it('returns valid date on undefined', () => {
 it('returns invalid date on null', () => {
   expect(dayjs(null).isValid()).toBe(false)
 })
+
+it('normalizes negative months across year boundaries', () => {
+  const input = { year: 2024, month: -1, date: 1 }
+  expect(dayjs(input).format('YYYY-MM-DD')).toBe('2023-12-01')
+  expect(dayjs.utc(input).format('YYYY-MM-DD')).toBe('2023-12-01')
+})
