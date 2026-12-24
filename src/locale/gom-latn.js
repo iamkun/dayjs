@@ -16,7 +16,7 @@ const locale = {
     L: 'DD-MM-YYYY',
     LL: 'D MMMM YYYY',
     LLL: 'D MMMM YYYY A h:mm [vazta]',
-    LLLL: 'dddd, MMMM[achea] Do, YYYY, A h:mm [vazta]',
+    LLLL: 'dddd, MMMM[achea] D[er], YYYY, A h:mm [vazta]',
     llll: 'ddd, D MMM YYYY, A h:mm [vazta]'
   }
 }
