@@ -104,10 +104,20 @@ it('Locale order', () => {
   expect(dayjs.weekdays(true)).toEqual(moment.weekdays(true))
 })
 
+it('uses the format fallback for locales without a meridiem function', () => {
+  dayjs.locale('en')
+  const globalData = dayjs.localeData()
+  const instance = dayjs().locale('fr').localeData()
+  expect(globalData.meridiem(0, 0)).toBe('AM')
+  expect(globalData.meridiem(12, 0, true)).toBe('pm')
+  expect(instance.meridiem(11, 59, true)).toBe('am')
+  expect(instance.meridiem(12, 0)).toBe('PM')
+})
+
 it('meridiem', () => {
   dayjs.locale('zh-cn')
-  expect(typeof dayjs.localeData().meridiem).toEqual('function')
-  expect(typeof dayjs().localeData().meridiem).toEqual('function')
+  expect(dayjs.localeData().meridiem(12, 0)).toBe('中午')
+  expect(dayjs().localeData().meridiem(13, 0)).toBe('下午')
   dayjs.locale('en')
 })
 
