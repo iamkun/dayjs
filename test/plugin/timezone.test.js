@@ -570,6 +570,50 @@ describe('DST edge cases vs moment', () => {
   })
 })
 
+// Calendar arithmetic (set / add) recalculates the zone offset after the
+// fields change, so crossing a DST transition matches moment.
+describe('set() updates the timezone offset across DST', () => {
+  it('keeps the right offset through chained set calls (#2837)', () => {
+    const d = dayjs.tz(undefined, NY)
+      .set('year', 2024)
+      .set('month', 8)
+      .set('date', 27)
+      .set('hour', 3)
+      .set('minute', 1)
+      .set('second', 4)
+    expect(d.format()).toBe('2024-09-27T03:01:04-04:00')
+    expect(d.utcOffset()).toBe(-240)
+    expect(dayjs.tz(d.unix() * 1000, NY).format('YYYY-MM-DD HH:mm:ss')).toBe('2024-09-27 03:01:04')
+  })
+
+  it('matches moment when set() moves into and out of DST', () => {
+    matchMoment(
+      dayjs.tz('2024-01-15 12:00', NY).set('month', 8),
+      moment.tz('2024-01-15 12:00', NY).set('month', 8)
+    )
+    matchMoment(
+      dayjs.tz('2024-07-15 12:00', NY).set('month', 0),
+      moment.tz('2024-07-15 12:00', NY).set('month', 0)
+    )
+  })
+
+  it('matches moment when add() crosses DST', () => {
+    matchMoment(
+      dayjs.tz('2024-01-15 12:00', NY).add(60, 'day'),
+      moment.tz('2024-01-15 12:00', NY).add(60, 'day')
+    )
+    matchMoment(
+      dayjs.tz('2024-01-31 12:00', NY).add(1, 'month'),
+      moment.tz('2024-01-31 12:00', NY).add(1, 'month')
+    )
+  })
+
+  it('leaves UTC instances and invalid dates unchanged', () => {
+    expect(dayjs.tz('2024-01-15 12:00', 'UTC').set('hour', 3).format()).toBe('2024-01-15T03:00:00Z')
+    expect(dayjs.tz('invalid', NY).set('year', 2024).isValid()).toBe(false)
+  })
+})
+
 it('does not throw for invalid Day.js values (regression #111.22)', () => {
   const invalid = dayjs('invalid')
   expect(invalid.isValid()).toBe(false)

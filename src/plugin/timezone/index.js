@@ -1,4 +1,4 @@
-import { MIN, MS } from '../../constant'
+import { MILLISECONDS_A_MINUTE, MIN, MS } from '../../constant'
 
 const typeToPos = {
   year: 0,
@@ -130,6 +130,25 @@ export default (o, c, d) => {
     const withoutTz = d(this.format('YYYY-MM-DD HH:mm:ss:SSS'), { locale: this.$L })
     const startOfWithoutTz = oldStartOf.call(withoutTz, units, startOf)
     return startOfWithoutTz.tz(this.$x.$timezone, true)
+  }
+
+  // Calendar setters mutate $d directly, so a set() that crosses a DST
+  // transition leaves $offset at the pre-change zone offset.
+  // Recalculate it once the outer set() finishes, matching moment.
+  const oldSet = proto.$set
+  let setDepth = 0
+  proto.$set = function (units, int) {
+    setDepth += 1
+    const ins = oldSet.call(this, units, int)
+    setDepth -= 1
+    if (!setDepth && ins.isValid() && ins.$x.$timezone && !ins.$u && !ins.$utils().u(ins.$offset)) {
+      const { $d } = ins
+      const localOffset = $d.getTimezoneOffset()
+      const wallTs = $d.valueOf() - (localOffset * MILLISECONDS_A_MINUTE)
+      ins.$offset = tzOffset(wallTs - (ins.$offset * MILLISECONDS_A_MINUTE), ins.$x.$timezone)
+      ins.$x = { ...ins.$x, $localOffset: localOffset }
+    }
+    return ins
   }
 
   d.tz = function (input, arg1, arg2) {
