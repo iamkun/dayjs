@@ -9,6 +9,11 @@ import timezone from '../../src/plugin/timezone'
 import utc from '../../src/plugin/utc'
 import '../../src/locale/zh-cn'
 import '../../src/locale/nl'
+import '../../src/locale/ru'
+import '../../src/locale/be'
+import '../../src/locale/uk'
+import '../../src/locale/hr'
+import '../../src/locale/lt'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -138,4 +143,26 @@ it('Skips format strings inside brackets', () => {
   expect(dayjs().format('[kk]')).toBe('kk')
   expect(dayjs().format('[X]')).toBe('X')
   expect(dayjs().format('[x]')).toBe('x')
+  expect(dayjs().locale('ru').format('[MMMM]')).toBe('MMMM')
+  expect(dayjs().locale('ru').format('[MMM]')).toBe('MMM')
+})
+
+it('Format Day of Month Do with locale month functions', () => {
+  const d = '2021-03-21'
+  expect(dayjs(d).locale('ru').format('Do MMMM')).toBe('21 марта')
+  expect(dayjs(d).locale('ru').format('Do MMM')).toBe('21 мар.')
+  expect(dayjs(d).locale('ru').format('Do [дня] MMMM')).toBe('21 дня марта')
+  expect(dayjs(d).locale('ru').format('MMMM')).toBe('март')
+  expect(dayjs(d).locale('ru').format('MMM')).toBe('март')
+  expect(dayjs(d).locale('ru').format('[Do] MMMM')).toBe('Do март')
+  expect(dayjs(d).locale('be').format('Do MMMM')).toBe('21 сакавіка')
+  expect(dayjs('2021-12-21').locale('be').format('Do MMM')).toBe('21 снеж.')
+  expect(dayjs(d).locale('uk').format('Do MMMM')).toBe('21 березня')
+  expect(dayjs(d).locale('hr').format('Do MMMM')).toBe('21. ožujka')
+  expect(dayjs(d).locale('hr').format('Do MMMM')).toBe(moment(d).locale('hr').format('Do MMMM'))
+  expect(dayjs('2021-10-21').locale('hr').format('Do MMMM')).toBe('21. listopada')
+  expect(dayjs(d).locale('lt').format('Do MMMM')).toBe('21. kovo')
+  expect(dayjs(d).locale('lt').format('MMMM Do')).toBe('kovo 21.')
+  expect(dayjs(d).locale('en').format('Do MMMM')).toBe(moment(d).locale('en').format('Do MMMM'))
+  expect(dayjs(d).locale('en').format('Do MMM')).toBe(moment(d).locale('en').format('Do MMM'))
 })
