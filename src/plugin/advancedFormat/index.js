@@ -19,9 +19,10 @@ export default (o, c) => { // locale needed later
         case 'Do':
           return locale.ordinal(this.$D)
         case 'gggg':
-          return this.weekYear()
-        case 'GGGG':
-          return this.isoWeekYear()
+        case 'GGGG': {
+          const year = match === 'gggg' ? this.weekYear() : this.isoWeekYear()
+          return year < 0 ? year : utils.s(year, 4, '0')
+        }
         case 'wo':
           return locale.ordinal(this.week(), 'W') // W for week
         case 'w':
