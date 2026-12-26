@@ -227,6 +227,19 @@ describe('UTC Offset', () => {
     expect(dayjs().utc().utcOffset()).toBe(moment().utc().utcOffset())
   })
 
+  it('treats offsets of 16 and -16 as minutes', () => {
+    const date = dayjs.utc('2024-03-15')
+    expect(date.utcOffset(16).format('HH:mm Z')).toBe('00:16 +00:16')
+    expect(date.utcOffset(-16).format('HH:mm Z')).toBe('23:44 -00:16')
+  })
+
+  it('treats offsets strictly between -16 and 16 as hours', () => {
+    const date = dayjs.utc('2024-03-15')
+    expect(date.utcOffset(15).utcOffset()).toBe(900)
+    expect(date.utcOffset(-15).utcOffset()).toBe(-900)
+    expect(date.utcOffset(15.5).utcOffset()).toBe(930)
+  })
+
   it('get utc offset with a number value', () => {
     const time = '2021-02-28 19:40:10'
     const hoursOffset = -8
