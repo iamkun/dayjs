@@ -1,6 +1,7 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import '../../src/locale/en-gb'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
@@ -90,6 +91,18 @@ describe('parse localizedFormats', () => {
       })
     })
   })
+})
+
+it('uses the regional date format for a mixed-case locale tag', () => {
+  const parsed = dayjs('31/12/2024', 'L', 'en-GB', true)
+  expect(parsed.format('YYYY-MM-DD')).toBe('2024-12-31')
+  expect(parsed.locale()).toBe('en-gb')
+})
+
+it('parses localized month names with a mixed-case locale tag', () => {
+  const parsed = dayjs('2024 三月 12', 'YYYY MMMM DD', 'zh-CN')
+  expect(parsed.format('YYYY-MM-DD')).toBe('2024-03-12')
+  expect(parsed.locale()).toBe('zh-cn')
 })
 
 it('leaves non-token parts of the format intact', () => {
