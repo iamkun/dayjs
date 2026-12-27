@@ -21,7 +21,7 @@ const locale = {
   relativeTime: {
     future: 'iha %s',
     past: '%s liuba',
-    s: 'minutu balun',
+    s: 'segundu balun',
     m: 'minutu ida',
     mm: 'minutu %d',
     h: 'oras ida',
