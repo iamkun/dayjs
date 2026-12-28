@@ -385,6 +385,17 @@ describe('parse with special separator characters', () => {
     expect(resultDayjs.format('DD-MM-YYYY')).toBe('20-11-2022')
     expect(resultMoment.format('DD-MM-YYYY')).toBe('20-11-2022')
   })
+  it('keeps a semicolon out of the meridiem token', () => {
+    const input = '2022-02-24;PM 03:16'
+    const format = 'YYYY-MM-DD;A hh:mm'
+    expect(dayjs(input, format).hour()).toBe(15)
+    expect(dayjs(input, format, true).hour()).toBe(15)
+    expect(dayjs(input, 'YYYY-MM-DD A hh:mm', true).isValid()).toBe(false)
+  })
+  it('stops a month name at a semicolon', () => {
+    const input = '24 February;2022'
+    expect(dayjs(input, 'DD MMMM;YYYY', true).format('YYYY-MM-DD')).toBe('2022-02-24')
+  })
   it('parse comma separated date', () => {
     const input = '20,11,2022'
     const format = 'DD,MM,YYYY'
