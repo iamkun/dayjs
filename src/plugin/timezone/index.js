@@ -51,7 +51,9 @@ export default (o, c, d) => {
       const { type, value } = formatResult[i]
       const pos = typeToPos[type]
 
-      if (pos >= 0) {
+      // keep the first value of each type: Hermes can split "GMT+9"
+      // and return the 9 as a second minute part after timeZoneName
+      if (pos >= 0 && filled[pos] === undefined) {
         filled[pos] = parseInt(value, 10)
       }
     }

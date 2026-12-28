@@ -642,6 +642,30 @@ describe('Intl.DateTimeFormat formatToParts missing or unreliable #3270', () => 
     })
   })
 
+  it('ignores a duplicated part after timeZoneName (Hermes splits GMT+9)', () => {
+    const fn = () => instants.map((instant) => {
+      const d = dayjs(instant).tz(TOKYO)
+      return [d.format('YYYY-MM-DDTHH:mm:ss.SSSZ'), d.utcOffset(), d.valueOf()]
+    })
+    const expected = fn()
+    try {
+      prototype.formatToParts = function (date) {
+        const parts = descriptor.value.call(this, date)
+          .filter(part => part.type !== 'timeZoneName')
+        return parts.concat([
+          { type: 'literal', value: ' ' },
+          { type: 'timeZoneName', value: 'GMT' },
+          { type: 'literal', value: '+' },
+          { type: 'minute', value: '9' }
+        ])
+      }
+      expect(fn()).toEqual(expected)
+    } finally {
+      restore()
+    }
+    expect(expected[0][0]).toBe('2026-01-15T21:00:00.123+09:00')
+  })
+
   it('offsetName returns undefined instead of throwing', () => {
     try {
       delete prototype.formatToParts
