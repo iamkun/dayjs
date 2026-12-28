@@ -26,6 +26,18 @@ it('does not break the built-in parsing', () => {
   expect(dayjs(input).valueOf()).toBe(moment(input).valueOf())
 })
 
+it('uses the format and locale from an options object', () => {
+  const parsed = dayjs('31 十二月 2024', { format: 'DD MMMM YYYY', locale: 'zh-cn' })
+  expect(parsed.format('YYYY-MM-DD')).toBe('2024-12-31')
+  expect(parsed.locale()).toBe('zh-cn')
+})
+
+it('respects UTC and strict parsing with a format object', () => {
+  const parsed = dayjs('31/12/2024', { format: 'DD/MM/YYYY', utc: true })
+  expect(parsed.valueOf()).toBe(Date.UTC(2024, 11, 31))
+  expect(dayjs('2024-02-31', { format: 'YYYY-MM-DD' }, true).isValid()).toBe(false)
+})
+
 it('parse padded string', () => {
   const input = '2018-05-02 01:02:03.004 AM +01:00'
   const format = 'YYYY-MM-DD HH:mm:ss.SSS A Z'
