@@ -59,6 +59,30 @@ const meridiemMatch = (input, isLowerCase) => {
   }
   return isAfternoon
 }
+function parseMonth(input, months) {
+  const matchIndex = months.indexOf(input) + 1
+  if (matchIndex < 1) {
+    throw new Error()
+  }
+  this.month = (matchIndex % 12) || matchIndex
+}
+
+function getMonthNames(token) {
+  if (token === 'MMMM') return getLocalePart('months')
+  if (token === 'MMM') {
+    return getLocalePart('monthsShort') || getLocalePart('months').map(month => month.slice(0, 3))
+  }
+  return undefined
+}
+
+function extendMonthMatch(input, match, months) {
+  // A separator can be part of a locale's month name.
+  const candidate = input.slice(match.index)
+  return months.reduce((longest, name) => (
+    name.length > longest.length && candidate.indexOf(name) === 0 ? name : longest
+  ), match[0])
+}
+
 const expressions = {
   A: [matchWord, function (input) {
     this.afternoon = meridiemMatch(input, false)
@@ -102,23 +126,8 @@ const expressions = {
   ww: [match2, addInput('week')],
   M: [match1to2, addInput('month')],
   MM: [match2, addInput('month')],
-  MMM: [matchWord, function (input) {
-    const months = getLocalePart('months')
-    const monthsShort = getLocalePart('monthsShort')
-    const matchIndex = (monthsShort || months.map(_ => _.slice(0, 3))).indexOf(input) + 1
-    if (matchIndex < 1) {
-      throw new Error()
-    }
-    this.month = (matchIndex % 12) || matchIndex
-  }],
-  MMMM: [matchWord, function (input) {
-    const months = getLocalePart('months')
-    const matchIndex = months.indexOf(input) + 1
-    if (matchIndex < 1) {
-      throw new Error()
-    }
-    this.month = (matchIndex % 12) || matchIndex
-  }],
+  MMM: [matchWord, parseMonth],
+  MMMM: [matchWord, parseMonth],
   Y: [matchSigned, addInput('year')],
   YY: [match2, function (input) {
     this.year = parseTwoDigitYear(input)
@@ -153,7 +162,7 @@ function makeParser(format) {
     const regex = parseTo && parseTo[0]
     const parser = parseTo && parseTo[1]
     if (parser) {
-      array[i] = { regex, parser }
+      array[i] = { regex, parser, months: getMonthNames(token) }
     } else {
       array[i] = token.replace(/^\[|\]$/g, '')
     }
@@ -165,11 +174,11 @@ function makeParser(format) {
       if (typeof token === 'string') {
         start += token.length
       } else {
-        const { regex, parser } = token
+        const { regex, parser, months } = token
         const part = input.slice(start)
         const match = regex.exec(part)
-        const value = match[0]
-        parser.call(time, value)
+        const value = months ? extendMonthMatch(part, match, months) : match[0]
+        parser.call(time, value, months)
         input = input.replace(value, '')
       }
     }
