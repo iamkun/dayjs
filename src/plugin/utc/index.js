@@ -137,7 +137,8 @@ export default (option, Dayjs, dayjs) => {
   const oldToDate = proto.toDate
   proto.toDate = function (type) {
     if (type === 's' && this.$offset) {
-      return dayjs(this.format('YYYY-MM-DD HH:mm:ss:SSS')).toDate()
+      // Copy the wall time without formatting and reparsing localized digits.
+      return new Date(this.$d.getTime())
     }
     return oldToDate.call(this)
   }
