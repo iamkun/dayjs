@@ -80,6 +80,18 @@ it('Custom format', () => {
     .toEqual(moment(now).calendar(nextDayWithoutFormat, format))
 })
 
+it('falls back to the instance locale for missing custom formats', () => {
+  const date = dayjs('2024-05-02T10:30').locale({
+    ...zhCn,
+    name: 'custom-calendar',
+    calendar: { sameDay: '[今天]', nextDay: '[明天]HH:mm' }
+  })
+  const formats = { sameDay: '[Today]' }
+  expect(date.calendar('2024-05-02', formats)).toBe('Today')
+  expect(date.calendar('2024-05-01', formats)).toBe('明天10:30')
+  expect(date.calendar('2024-04-01', formats)).toBe('05/02/2024')
+})
+
 it('Custom callback', () => {
   const callbacks = {
     sameDay: jest.fn(),
