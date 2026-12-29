@@ -4,6 +4,7 @@ import dayjs from '../../src'
 import weekOfYear from '../../src/plugin/weekOfYear'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import '../../src/locale/en-gb'
+import '../../src/locale/es'
 
 dayjs.extend(advancedFormat)
 dayjs.extend(weekOfYear)
@@ -59,4 +60,9 @@ it('Format w ww wo', () => {
   const D = dayjs(day)
   const M = moment(day)
   expect(D.format('w ww wo')).toBe(M.format('w ww wo'))
+})
+
+it('uses the first Thursday to determine week one in Spanish', () => {
+  expect(dayjs('2021-01-01').locale('es').week()).toBe(53)
+  expect(dayjs('2021-01-04').locale('es').week()).toBe(1)
 })
