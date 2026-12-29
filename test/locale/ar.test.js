@@ -68,7 +68,7 @@ it('matches moment for Arabic relative time', () => {
     units.forEach((unit) => {
       const base = '2026-01-01'
       const expected = moment(base).locale('ar').add(count, unit).from(moment(base).locale('ar'), true)
-      expect(dayjs(base).add(count, unit).from(dayjs(base), true)).toBe(expected)
+      expect(dayjs(base).locale('ar').add(count, unit).from(dayjs(base), true)).toBe(expected)
     })
   })
 })
@@ -78,6 +78,6 @@ it('matches moment when a suffix is shown', () => {
   const counts = [2, 3, 11]
   counts.forEach((count) => {
     const expected = moment(base).locale('ar').add(count, 'day').from(moment(base).locale('ar'))
-    expect(dayjs(base).add(count, 'day').from(dayjs(base))).toBe(expected)
+    expect(dayjs(base).locale('ar').add(count, 'day').from(dayjs(base))).toBe(expected)
   })
 })
