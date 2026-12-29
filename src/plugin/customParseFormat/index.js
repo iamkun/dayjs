@@ -202,10 +202,14 @@ const parseFormattedInput = (input, format, utc, dayjs) => {
     if (utc) {
       return new Date(Date.UTC(y, M, d, h, m, s, ms))
     }
-    let newDate
-    newDate = new Date(y, M, d, h, m, s, ms)
+    const newDate = new Date(y, M, d, h, m, s, ms)
     if (week) {
-      newDate = dayjs(newDate).week(week).toDate()
+      let base = dayjs(newDate, { locale: locale && locale.name })
+      // January 1 can still belong to the previous week-year.
+      if (year && !month && !day && base.week() > 1) {
+        base = base.add(1, 'week')
+      }
+      return base.week(week).toDate()
     }
     return newDate
   } catch (e) {
