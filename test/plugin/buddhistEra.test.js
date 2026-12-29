@@ -1,8 +1,10 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import utc from '../../src/plugin/utc'
 import buddhistEra from '../../src/plugin/buddhistEra'
 
+dayjs.extend(utc)
 dayjs.extend(buddhistEra)
 
 beforeEach(() => {
@@ -11,6 +13,10 @@ beforeEach(() => {
 
 afterEach(() => {
   MockDate.reset()
+})
+
+it('Preserves the default UTC format', () => {
+  expect(dayjs.utc(0).format()).toBe('1970-01-01T00:00:00Z')
 })
 
 it('Format empty string', () => {
