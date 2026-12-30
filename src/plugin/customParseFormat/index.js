@@ -228,7 +228,7 @@ export default (o, C, d) => {
       args
     } = cfg
     this.$u = utc
-    const format = args[1]
+    const format = typeof cfg.format === 'string' ? cfg.format : args[1]
     if (typeof format === 'string') {
       const isStrictWithoutLocale = args[2] === true
       const isStrictWithLocale = args[3] === true
