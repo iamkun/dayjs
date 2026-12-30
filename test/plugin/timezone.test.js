@@ -328,6 +328,16 @@ describe('CustomPraseFormat', () => {
     expect(dayjs.tz('02.04.1971', 'DD.MM.YYYY').format()).toBe('1971-04-02T00:00:00+01:00')
     dayjs.tz.setDefault()
   })
+  it('throws for a misspelled timezone with non-string input', () => {
+    dayjs.tz.setDefault('Europe/Berlin')
+    try {
+      [0, new Date(0), dayjs(0)].forEach((input) => {
+        expect(() => dayjs.tz(input, 'America/New_Yrok')).toThrow(RangeError)
+      })
+    } finally {
+      dayjs.tz.setDefault()
+    }
+  })
 })
 
 describe('startOf and endOf', () => {
