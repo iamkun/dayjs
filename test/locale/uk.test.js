@@ -14,6 +14,14 @@ afterEach(() => {
   MockDate.reset()
 })
 
+it('formats abbreviated Ukrainian weekdays', () => {
+  const sunday = dayjs('2024-01-07').locale('uk')
+  const weekdays = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
+  weekdays.forEach((weekday, index) => {
+    expect(sunday.add(index, 'day').format('ddd')).toBe(weekday)
+  })
+})
+
 it('Format Month with locale function', () => {
   for (let i = 0; i <= 7; i += 1) {
     const dayjsUK = dayjs().locale('uk').add(i, 'day')
