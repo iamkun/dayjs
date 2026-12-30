@@ -110,6 +110,12 @@ it('Format Iso Week Year GGGG', () => {
   expect(dayjs(d).format('GGGG')).toBe(moment(d).format('GGGG'))
 })
 
+it('Pads local and ISO week years to four digits', () => {
+  expect(dayjs('0998-12-31').format('YYYY gggg GGGG')).toBe('0998 0999 0999')
+  expect(dayjs('0999-12-31').format('YYYY gggg GGGG')).toBe('0999 1000 1000')
+  expect(dayjs('2020-06-15').year(-1).format('gggg GGGG')).toBe('-1 -1')
+})
+
 it('Format Iso Week of Year', () => {
   const d = '2021-01-01'
   expect(dayjs(d).format('W')).toBe(moment(d).format('W'))
