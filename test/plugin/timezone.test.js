@@ -322,6 +322,12 @@ describe('CustomPraseFormat', () => {
   it('custom', () => {
     expect(dayjs.tz('10/15/2020 12:30', 'MM/DD/YYYY HH:mm', DEN).unix()).toBe(result)
   })
+  it('custom format uses the default timezone when none is given', () => {
+    dayjs.tz.setDefault('Europe/Berlin')
+    expect(dayjs.tz('02.04.1971', 'DD.MM.YYYY').unix()).toBe(39394800)
+    expect(dayjs.tz('02.04.1971', 'DD.MM.YYYY').format()).toBe('1971-04-02T00:00:00+01:00')
+    dayjs.tz.setDefault()
+  })
 })
 
 describe('startOf and endOf', () => {

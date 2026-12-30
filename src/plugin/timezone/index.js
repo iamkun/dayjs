@@ -132,9 +132,21 @@ export default (o, c, d) => {
     return startOfWithoutTz.tz(this.$x.$timezone, true)
   }
 
+  const isTimeZone = (zone) => {
+    try {
+      Intl.DateTimeFormat(undefined, { timeZone: zone })
+      return true
+    } catch (e) {
+      return false
+    }
+  }
+
   d.tz = function (input, arg1, arg2) {
-    const parseFormat = arg2 && arg1
-    const timezone = arg2 || arg1 || defaultTimezone
+    // dayjs.tz(date, format) is a documented call. A format string is not a
+    // time zone, so leave the zone on the default instead of parsing "DD.MM.YYYY".
+    const formatOnly = !arg2 && typeof arg1 === 'string' && !isTimeZone(arg1)
+    const parseFormat = (arg2 && arg1) || (formatOnly && arg1)
+    const timezone = arg2 || (formatOnly ? defaultTimezone : arg1) || defaultTimezone
     const previousOffset = tzOffset(+d(), timezone)
     if (typeof input !== 'string') {
       // timestamp number || js Date || Day.js
