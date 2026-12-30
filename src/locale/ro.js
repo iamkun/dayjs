@@ -1,6 +1,12 @@
 // Romanian [ro]
 import dayjs from 'dayjs'
 
+const plural = unit => (number) => {
+  const lastTwo = number % 100
+  const useDe = number >= 20 && number % 1 === 0 && (lastTwo === 0 || lastTwo >= 20)
+  return `${number}${useDe ? ' de ' : ' '}${unit}`
+}
+
 const locale = {
   name: 'ro',
   weekdays: 'Duminică_Luni_Marți_Miercuri_Joi_Vineri_Sâmbătă'.split('_'),
@@ -22,15 +28,15 @@ const locale = {
     past: 'acum %s',
     s: 'câteva secunde',
     m: 'un minut',
-    mm: '%d minute',
+    mm: plural('minute'),
     h: 'o oră',
-    hh: '%d ore',
+    hh: plural('ore'),
     d: 'o zi',
-    dd: '%d zile',
+    dd: plural('zile'),
     M: 'o lună',
-    MM: '%d luni',
+    MM: plural('luni'),
     y: 'un an',
-    yy: '%d ani'
+    yy: plural('ani')
   },
   ordinal: n => n
 }
