@@ -86,7 +86,7 @@ export default (option, Dayjs, dayjs) => {
         return this
       }
     }
-    const offset = Math.abs(input) <= 16 ? input * 60 : input
+    const offset = Math.abs(input) < 16 ? input * 60 : input
 
     if (offset === 0) {
       return this.utc(keepLocalTime)
