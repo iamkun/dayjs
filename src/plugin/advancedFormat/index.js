@@ -12,7 +12,7 @@ export default (o, c) => { // locale needed later
 
     const utils = this.$utils()
     const str = formatStr || FORMAT_DEFAULT
-    const result = str.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S/g, (match) => {
+    const result = str.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S|MMMM?/g, (match) => {
       switch (match) {
         case 'Q':
           return Math.ceil((this.$M + 1) / 3)
@@ -41,6 +41,12 @@ export default (o, c) => { // locale needed later
           return `[${this.offsetName()}]`
         case 'zzz':
           return `[${this.offsetName('long')}]`
+        case 'MMM':
+          return typeof locale.monthsShort === 'function'
+            ? `[${locale.monthsShort(this, str)}]` : match
+        case 'MMMM':
+          return typeof locale.months === 'function'
+            ? `[${locale.months(this, str)}]` : match
         default:
           return match
       }
