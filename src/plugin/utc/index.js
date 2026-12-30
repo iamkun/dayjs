@@ -137,8 +137,11 @@ export default (option, Dayjs, dayjs) => {
   const oldToDate = proto.toDate
   proto.toDate = function (type) {
     if (type === 's' && this.$offset) {
-      // Copy the wall time without formatting and reparsing localized digits.
-      return new Date(this.$d.getTime())
+      // With keepLocalTime, the displayed fields can differ from $d's local fields.
+      const date = new Date(0)
+      date.setFullYear(this.$y, this.$M, this.$D)
+      date.setHours(this.$H, this.$m, this.$s, this.$ms)
+      return date
     }
     return oldToDate.call(this)
   }
