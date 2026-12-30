@@ -145,12 +145,10 @@ export default (o, c, d) => {
       ins.$x.$timezone = timezone
       return ins
     }
-    // Seed the guess with the offset the zone has at the target wall-clock time,
-    // read as if it were UTC. An ambiguous local time (the hour that repeats when
-    // DST ends) then resolves to the offset in effect before the transition, which
-    // is the earlier of the two instants and what ECMAScript and moment do.
-    // Seeding with the offset at "now" made the answer depend on the current season.
-    const guessOffset = tzOffset(localTs, timezone)
+    // Which offset the guess has decides the answer for an hour that happens twice. A day
+    // earlier it is always the one before the transition, east and west of UTC, so the
+    // earlier instant wins, as in moment and ECMAScript.
+    const guessOffset = tzOffset(localTs - (24 * 60 * 60 * 1000), timezone)
     const [targetTs, targetOffset] = fixOffset(localTs, guessOffset, timezone)
     const ins = d(targetTs).utcOffset(targetOffset)
     ins.$x.$timezone = timezone
