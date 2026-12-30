@@ -1,6 +1,7 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import '../../src/locale/mi'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
@@ -39,6 +40,18 @@ it('parse string for MMM month format', () => {
   const input2 = '21-Dec-18'
   const format2 = 'D-MMM-YY'
   expect(dayjs(input2, format2).valueOf()).toBe(moment(input2, format2).valueOf())
+})
+
+it('round-trips Māori month names with hyphens', () => {
+  const formats = ['D MMMM YYYY', 'D-MMMM-YYYY', 'D-MMM-YYYY']
+  for (let month = 0; month < 12; month += 1) {
+    const original = dayjs(new Date(2024, month, 25)).locale('mi')
+    formats.forEach((format) => {
+      const input = original.format(format)
+      expect(dayjs(input, format, 'mi').valueOf()).toBe(original.valueOf())
+      expect(dayjs(input, format, 'mi', true).valueOf()).toBe(original.valueOf())
+    })
+  }
 })
 
 it('parse string January (getMonth() = 0)', () => {
