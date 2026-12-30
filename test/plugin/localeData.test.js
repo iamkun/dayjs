@@ -92,6 +92,24 @@ it('Month function', () => {
   expect(dayjs.monthsShort()).toEqual(moment.monthsShort())
 })
 
+it('keeps locale names intact when callers edit the returned arrays', () => {
+  dayjs.locale('fr')
+  const date = dayjs('2024-01-01')
+  const months = dayjs.months()
+  const weekdays = date.localeData().weekdaysShort()
+  try {
+    months.reverse()
+    weekdays.reverse()
+    expect(date.format('MMM MMMM ddd')).toBe('janv. janvier lun.')
+    expect(dayjs.months()[0]).toBe('janvier')
+    expect(date.localeData().weekdaysShort()[1]).toBe('lun.')
+  } finally {
+    months.reverse()
+    weekdays.reverse()
+    dayjs.locale('en')
+  }
+})
+
 it('Locale order', () => {
   dayjs.locale('fr')
   moment.locale('fr')
