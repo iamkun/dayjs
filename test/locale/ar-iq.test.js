@@ -21,3 +21,10 @@ it('Meridiem', () => {
   expect(dayjs('2020-01-01 16:00:00').locale('ar-iq').format('A')).toEqual('م')
   expect(dayjs('2020-01-01 20:00:00').locale('ar-iq').format('A')).toEqual('م')
 })
+
+it('Format November without a leading space', () => {
+  const date = dayjs('2020-11-05').locale('ar-iq')
+  expect(date.format('MMMM')).toEqual('تشرين الثاني')
+  expect(date.format('MMM')).toEqual('تشرين الثاني')
+  expect(date.format('D MMMM YYYY')).toEqual('5 تشرين الثاني 2020')
+})
