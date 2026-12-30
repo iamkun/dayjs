@@ -1,6 +1,8 @@
 // Hindi [hi]
 import dayjs from 'dayjs'
 
+const digits = '०१२३४५६७८९'
+
 const locale = {
   name: 'hi',
   weekdays: 'रविवार_सोमवार_मंगलवार_बुधवार_गुरूवार_शुक्रवार_शनिवार'.split('_'),
@@ -8,6 +10,12 @@ const locale = {
   weekdaysShort: 'रवि_सोम_मंगल_बुध_गुरू_शुक्र_शनि'.split('_'),
   monthsShort: 'जन._फ़र._मार्च_अप्रै._मई_जून_जुल._अग._सित._अक्टू._नव._दिस.'.split('_'),
   weekdaysMin: 'र_सो_मं_बु_गु_शु_श'.split('_'),
+  preparse(string) {
+    return string.replace(/[०-९]/g, digit => digits.indexOf(digit))
+  },
+  postformat(string) {
+    return string.replace(/\d/g, digit => digits[digit])
+  },
   ordinal: n => n,
   formats: {
     LT: 'A h:mm बजे',
