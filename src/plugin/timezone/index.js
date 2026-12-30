@@ -135,7 +135,6 @@ export default (o, c, d) => {
   d.tz = function (input, arg1, arg2) {
     const parseFormat = arg2 && arg1
     const timezone = arg2 || arg1 || defaultTimezone
-    const previousOffset = tzOffset(+d(), timezone)
     if (typeof input !== 'string') {
       // timestamp number || js Date || Day.js
       return d(input).tz(timezone)
@@ -146,7 +145,11 @@ export default (o, c, d) => {
       ins.$x.$timezone = timezone
       return ins
     }
-    const [targetTs, targetOffset] = fixOffset(localTs, previousOffset, timezone)
+    // Which offset the guess has decides the answer for an hour that happens twice. A day
+    // earlier it is always the one before the transition, east and west of UTC, so the
+    // earlier instant wins, as in moment and ECMAScript.
+    const guessOffset = tzOffset(localTs - (24 * 60 * 60 * 1000), timezone)
+    const [targetTs, targetOffset] = fixOffset(localTs, guessOffset, timezone)
     const ins = d(targetTs).utcOffset(targetOffset)
     ins.$x.$timezone = timezone
     return ins

@@ -487,6 +487,17 @@ describe('DST edge cases vs moment', () => {
     })
   })
 
+  it('parses the overlap to the earlier instant at and east of UTC', () => {
+    [
+      ['2026-10-25 01:30', LONDON],
+      ['2026-10-25 02:30', 'Europe/Berlin'],
+      ['2026-04-05 02:30', 'Australia/Sydney'],
+      ['2026-04-05 01:45', 'Australia/Lord_Howe']
+    ].forEach(([s, zone]) => {
+      matchMoment(dayjs.tz(s, zone), moment.tz(s, zone))
+    })
+  })
+
   it('keeps the two 01:30 instants distinct when converting', () => {
     matchMoment(
       dayjs('2012-11-04T05:30:00.000Z').tz(NY),
