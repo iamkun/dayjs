@@ -282,6 +282,35 @@ describe('UTC Offset', () => {
     expect(daysJS.utcOffset()).toEqual(momentJS.utcOffset())
   })
 
+  it('keeps small string offsets in minutes', () => {
+    const time = '2026-01-01T12:00:00Z'
+    const offsets = [-17, -16, -15, -1, 0, 1, 15, 16, 17]
+    offsets.forEach((offset) => {
+      const sign = offset < 0 ? '-' : '+'
+      const minutes = String(Math.abs(offset)).padStart(2, '0')
+      const inputs = [`${sign}00:${minutes}`, `${sign}00${minutes}`]
+      inputs.forEach((input) => {
+        [false, true].forEach((keepLocalTime) => {
+          const actual = dayjs.utc(time).utcOffset(input, keepLocalTime)
+          const expected = moment.utc(time).utcOffset(input, keepLocalTime)
+          expect(actual.utcOffset()).toBe(offset)
+          expect(actual.format()).toBe(expected.format())
+          if (!keepLocalTime) {
+            expect(actual.valueOf()).toBe(expected.valueOf())
+          }
+        })
+      })
+    })
+  })
+
+  it('keeps the hours shortcut for small numeric offsets', () => {
+    const offsets = [-16, -15, -1, 0, 1, 15, 16, 17]
+    offsets.forEach((offset) => {
+      const actual = dayjs.utc('2026-01-01T12:00:00Z').utcOffset(offset)
+      expect(actual.utcOffset()).toBe(Math.abs(offset) <= 16 ? offset * 60 : offset)
+    })
+  })
+
   it('get utc offset with an invalid string value, value: random', () => {
     const time = '2021-02-28 19:40:10'
     const daysJS = dayjs(time, { utc: true }).utc(true).utcOffset('random')
