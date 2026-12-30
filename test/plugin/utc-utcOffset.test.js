@@ -75,6 +75,16 @@ it('utcOffset keepLocalTime', () => {
     .toBe(moment(d2).utcOffset(5, true).format())
 })
 
+it('uses the displayed date for boundaries after utcOffset keeps UTC wall time', () => {
+  const times = ['01:15', '23:15']
+  times.forEach((time) => {
+    const d = dayjs.utc(`2025-05-01T${time}:00Z`).utcOffset(330, true)
+    expect(d.startOf('day').valueOf()).toBe(Date.UTC(2025, 3, 30, 18, 30))
+    expect(d.endOf('day').valueOf()).toBe(Date.UTC(2025, 4, 1, 18, 30) - 1)
+    expect(d.startOf('minute').format('YYYY-MM-DD HH:mm')).toBe(`2025-05-01 ${time}`)
+  })
+})
+
 test('UTC mode', () => {
   const d = dayjs.utc('2000-01-01T06:00:00Z')
   expect(d.isUTC()).toBeTruthy()
