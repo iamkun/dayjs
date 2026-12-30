@@ -49,6 +49,24 @@ describe('Instance localeData', () => {
 })
 
 
+it('Instance localeData uses its own locale for a date argument', () => {
+  dayjs.locale('en')
+  moment.locale('en')
+  const monday = dayjs('2024-01-01').locale('en')
+  const french = monday.locale('fr').localeData()
+  const momentFrench = moment('2024-01-01').locale('fr').localeData()
+  const momentMonday = moment('2024-01-01').locale('en')
+  expect(french.months(monday)).toBe(momentFrench.months(momentMonday))
+  expect(french.months(monday)).toBe('janvier')
+  expect(french.weekdays(monday)).toBe('lundi')
+  expect(french.weekdays(monday)).toBe(momentFrench.weekdays(momentMonday))
+  expect(french.monthsShort(monday)).toBe(momentFrench.monthsShort(momentMonday))
+  expect(french.weekdaysShort(monday)).toBe(momentFrench.weekdaysShort(momentMonday))
+  expect(french.weekdaysMin(monday)).toBe(momentFrench.weekdaysMin(momentMonday))
+  dayjs.locale('en')
+  moment.locale('en')
+})
+
 it('Global localeData', () => {
   ['zh-cn', 'en', 'fr'].forEach((lo) => {
     dayjs.locale(lo)
