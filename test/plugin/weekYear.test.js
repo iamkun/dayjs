@@ -31,6 +31,16 @@ it('Week Year', () => {
   })
 })
 
+it('keeps the last millisecond before week one in the previous week-year', () => {
+  const end = dayjs('2021-01-01').locale('en-gb').endOf('week')
+  const start = end.add(1, 'millisecond')
+
+  expect(end.week()).toBe(53)
+  expect(end.weekYear()).toBe(2020)
+  expect(start.week()).toBe(1)
+  expect(start.weekYear()).toBe(2021)
+})
+
 it('yearStart: 4', () => {
   const daySet = [
     ['2020-12-31', 2020],
