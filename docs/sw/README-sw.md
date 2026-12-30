@@ -122,4 +122,4 @@ Na ahsante kwa wafadhili wote! 🙏
 
 ## Leseni
 
-Day.js ipo chini ya kibali cha [leseni ya MTI](./LICENSE).
+Day.js ipo chini ya kibali cha [leseni ya MTI](../../LICENSE).

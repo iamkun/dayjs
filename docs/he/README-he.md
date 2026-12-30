@@ -132,5 +132,5 @@ dayjs().format('Q Do k kk X x') // כעת יותר אפשרויות זמינות
 
 ## רישיון
 
-Day.js מורשה לשימוש עם [רישיון MIT](./LICENSE).
+Day.js מורשה לשימוש עם [רישיון MIT](../../LICENSE).
 </div>

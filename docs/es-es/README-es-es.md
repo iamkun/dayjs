@@ -127,4 +127,4 @@ Por favor, danos una 💖 estrella 💖 para apoyarnos. Gracias.
 
 ## Licencia
 
-Day.js está licenciado bajo la [Licencia MIT](./LICENSE).
+Day.js está licenciado bajo la [Licencia MIT](../../LICENSE).
