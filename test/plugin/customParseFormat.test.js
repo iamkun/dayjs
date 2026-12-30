@@ -460,3 +460,13 @@ it('parse w, ww', () => {
   const format2 = 'YYYY-[w]ww'
   expect(dayjs(input2, format2).format(format1)).toBe(input2)
 })
+
+it('parses weeks using the requested locale when January 1 belongs to last year', () => {
+  dayjs.extend(advancedFormat)
+  const format = 'YYYY-[w]ww'
+  const input = '2021-w02'
+  const parsed = dayjs(input, format, 'zh-cn', true)
+  expect(parsed.format(format)).toBe(input)
+  expect(parsed.week()).toBe(2)
+  expect(dayjs('2021-w2', 'YYYY-[w]w', 'en', true).format('YYYY-MM-DD')).toBe('2021-01-08')
+})
