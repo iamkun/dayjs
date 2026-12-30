@@ -1,10 +1,12 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import utc from '../../src/plugin/utc'
 import es from '../../src/locale/es'
 import znCn from '../../src/locale/zh-cn'
 import localizedFormat from '../../src/plugin/localizedFormat'
 
+dayjs.extend(utc)
 dayjs.extend(localizedFormat)
 
 beforeEach(() => {
@@ -73,6 +75,10 @@ it('Uses English formats in other locales as default', () => {
     months: Array(12).fill(' ')
   }
   expect(actualDate.locale(mockLocale).format('L')).toBe(expectedDate.format('L'))
+})
+
+it('Preserves the default UTC format', () => {
+  expect(dayjs.utc(0).format()).toBe('1970-01-01T00:00:00Z')
 })
 
 it('Leaves the default format intact', () => {

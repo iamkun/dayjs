@@ -1,18 +1,14 @@
-import { FORMAT_DEFAULT } from '../../constant'
-
 export default (o, c) => { // locale needed later
   const proto = c.prototype
   const oldFormat = proto.format
   proto.format = function (formatStr) {
-    const locale = this.$locale()
-
-    if (!this.isValid()) {
+    if (!formatStr || !this.isValid()) {
       return oldFormat.bind(this)(formatStr)
     }
 
+    const locale = this.$locale()
     const utils = this.$utils()
-    const str = formatStr || FORMAT_DEFAULT
-    const result = str.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S/g, (match) => {
+    const result = formatStr.replace(/\[([^\]]+)]|Q|wo|ww|w|WW|W|zzz|z|gggg|GGGG|Do|X|x|k{1,2}|S/g, (match) => {
       switch (match) {
         case 'Q':
           return Math.ceil((this.$M + 1) / 3)

@@ -29,6 +29,10 @@ it('Format of invalid date', () => {
   expect(dayjs(null).format('z').toLowerCase()).toEqual(moment(null).format('z').toLowerCase())
 })
 
+it('Preserves the default UTC format', () => {
+  expect(dayjs.utc(0).format()).toBe('1970-01-01T00:00:00Z')
+})
+
 it('Format empty string', () => {
   expect(dayjs().format()).toBe(moment().format())
 })
