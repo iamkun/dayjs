@@ -1,5 +1,6 @@
 import MockDate from 'mockdate'
 import dayjs from '../../src'
+import '../../src/locale/pt-br'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import devHelper from '../../src/plugin/devHelper'
 import localeData from '../../src/plugin/localeData'
@@ -33,6 +34,14 @@ it('Warning Enable customParseFormat plugin while passing the second format para
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('2020', 'YYYY')
   expect(consoleSpy).toHaveBeenCalledWith('To parse a date-time string like 2020 using the given format, you should enable customParseFormat plugin first. https://day.js.org/docs/en/parse/string-format')
+})
+
+it('does not warn for a loaded locale with a mixed-case region', () => {
+  const consoleSpy = jest.spyOn(console, 'warn').mockClear()
+  const locale = dayjs.locale('pt-BR')
+  dayjs.locale('en')
+  expect(locale).toBe('pt-br')
+  expect(consoleSpy).not.toHaveBeenCalled()
 })
 
 it('Warning: Setting locale before loading locale', () => {
