@@ -110,4 +110,4 @@ dayjs().format('Q Do k kk X x') // more available formats
 
 ## License
 
-Day.js는 [MIT License](./LICENSE)를 사용합니다.
+Day.js는 [MIT License](../../LICENSE)를 사용합니다.

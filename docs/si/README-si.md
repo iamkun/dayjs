@@ -117,4 +117,4 @@ dayjs().format('Q Do k kk X x') // more available formats
 
 ## බලපත්‍රය
 
-[MIT බලපත්‍රයක්](./LICENSE) යටතේ Day.js නිකුත් කර ඇත.
+[MIT බලපත්‍රයක්](../../LICENSE) යටතේ Day.js නිකුත් කර ඇත.
