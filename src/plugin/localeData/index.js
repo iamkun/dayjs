@@ -2,6 +2,7 @@ import { t } from '../localizedFormat/utils'
 
 export default (o, c, dayjs) => { // locale needed later
   const proto = c.prototype
+  const defaultMeridiem = proto.$utils().meridiem
   const getLocalePart = part => (part && (part.indexOf ? part : part.s))
   const getShort = (ins, target, full, num, localeOrder) => {
     const locale = ins.name ? ins : ins.$locale()
@@ -29,7 +30,7 @@ export default (o, c, dayjs) => { // locale needed later
       weekdaysShort: instance =>
         (instance ? instance.format('ddd') : getShort(this, 'weekdaysShort', 'weekdays', 3)),
       longDateFormat: format => getLongDateFormat(this.$locale(), format),
-      meridiem: this.$locale().meridiem,
+      meridiem: this.$locale().meridiem || defaultMeridiem,
       ordinal: this.$locale().ordinal
     }
   }
@@ -47,7 +48,7 @@ export default (o, c, dayjs) => { // locale needed later
       months: () => dayjs.months(),
       monthsShort: () => dayjs.monthsShort(),
       longDateFormat: format => getLongDateFormat(localeObject, format),
-      meridiem: localeObject.meridiem,
+      meridiem: localeObject.meridiem || defaultMeridiem,
       ordinal: localeObject.ordinal
     }
   }

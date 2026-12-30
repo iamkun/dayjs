@@ -277,10 +277,7 @@ class Dayjs {
       Utils.s($H % 12 || 12, num, '0')
     )
 
-    const meridiemFunc = meridiem || ((hour, minute, isLowercase) => {
-      const m = (hour < 12 ? 'AM' : 'PM')
-      return isLowercase ? m.toLowerCase() : m
-    })
+    const meridiemFunc = meridiem || Utils.meridiem
 
     const matches = (match) => {
       switch (match) {

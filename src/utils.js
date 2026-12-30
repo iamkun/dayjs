@@ -45,11 +45,17 @@ const prettyUnit = (u) => {
 
 const isUndefined = s => s === undefined
 
+const meridiem = (hour, minute, isLowercase) => {
+  const m = hour < 12 ? 'AM' : 'PM'
+  return isLowercase ? m.toLowerCase() : m
+}
+
 export default {
   s: padStart,
   z: padZoneStr,
   m: monthDiff,
   a: absFloor,
   p: prettyUnit,
-  u: isUndefined
+  u: isUndefined,
+  meridiem
 }
