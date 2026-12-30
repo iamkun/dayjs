@@ -1,10 +1,17 @@
-import { PluginFunc, UnitType, ConfigType } from 'dayjs'
+import { PluginFunc, Dayjs } from 'dayjs'
 
 declare const plugin: PluginFunc
 export = plugin
 
+type PluginAlias<K extends string> = K extends keyof Dayjs
+  ? Dayjs[K] : undefined
+
 declare module 'dayjs' {
   interface Dayjs {
+    isoWeeks: PluginAlias<'isoWeek'>
+
+    quarters: PluginAlias<'quarter'>
+
     years(): number
 
     years(value: number): Dayjs

@@ -1,8 +1,12 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import isoWeek from '../../src/plugin/isoWeek'
+import quarterOfYear from '../../src/plugin/quarterOfYear'
 import pluralGetSet from '../../src/plugin/pluralGetSet'
 
+dayjs.extend(isoWeek)
+dayjs.extend(quarterOfYear)
 dayjs.extend(pluralGetSet)
 const warnBackup = global.console.warn
 beforeEach(() => {
@@ -14,6 +18,13 @@ beforeEach(() => {
 afterEach(() => {
   MockDate.reset()
   global.console.warn = warnBackup
+})
+
+it('aliases ISO week and quarter getters and setters', () => {
+  const date = dayjs('2024-01-03')
+  expect(date.isoWeeks()).toBe(1)
+  expect(date.quarters()).toBe(1)
+  expect(date.isoWeeks(2).quarters(3).format('YYYY-MM-DD')).toBe('2024-07-10')
 })
 
 it('Years', () => {
