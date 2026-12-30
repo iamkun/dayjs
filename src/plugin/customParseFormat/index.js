@@ -237,7 +237,7 @@ export default (o, C, d) => {
       if (isStrictWithLocale) [, , pl] = args
       locale = this.$locale()
       if (!isStrictWithoutLocale && pl) {
-        locale = d.Ls[pl]
+        locale = d.Ls[typeof pl === 'string' ? pl.toLowerCase() : pl]
       }
       this.$d = parseFormattedInput(date, format, utc, d)
       this.init()
