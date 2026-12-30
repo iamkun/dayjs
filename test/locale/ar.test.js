@@ -4,8 +4,10 @@ import dayjs from '../../src'
 import relativeTime from '../../src/plugin/relativeTime'
 import preParsePostFormat from '../../src/plugin/preParsePostFormat'
 import localeData from '../../src/plugin/localeData'
+import utc from '../../src/plugin/utc'
 import '../../src/locale/ar'
 
+dayjs.extend(utc)
 dayjs.extend(localeData)
 dayjs.extend(relativeTime)
 dayjs.extend(preParsePostFormat)
@@ -16,6 +18,14 @@ beforeEach(() => {
 
 afterEach(() => {
   MockDate.reset()
+})
+
+it('keeps fixed-offset day boundaries when only the instance uses Arabic digits', () => {
+  const date = dayjs.utc('2025-05-01T07:00:00Z').utcOffset(330).locale('ar')
+  expect(date.startOf('day').valueOf()).toBe(Date.UTC(2025, 3, 30, 18, 30))
+  expect(date.endOf('day').valueOf()).toBe(Date.UTC(2025, 4, 1, 18, 30) - 1)
+  expect(date.isSame(date, 'day')).toBe(true)
+  expect(date.valueOf()).toBe(Date.UTC(2025, 4, 1, 7))
 })
 
 it('Format Month with locale function', () => {

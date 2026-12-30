@@ -137,7 +137,11 @@ export default (option, Dayjs, dayjs) => {
   const oldToDate = proto.toDate
   proto.toDate = function (type) {
     if (type === 's' && this.$offset) {
-      return dayjs(this.format('YYYY-MM-DD HH:mm:ss:SSS')).toDate()
+      // With keepLocalTime, the displayed fields can differ from $d's local fields.
+      const date = new Date(0)
+      date.setFullYear(this.$y, this.$M, this.$D)
+      date.setHours(this.$H, this.$m, this.$s, this.$ms)
+      return date
     }
     return oldToDate.call(this)
   }
