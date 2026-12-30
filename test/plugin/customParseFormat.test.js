@@ -307,6 +307,13 @@ describe('Strict mode', () => {
     expect(dayjs('2020-Jan-01', 'YYYY-MMM-DD', true).isValid()).toBe(true)
     expect(dayjs('30/1/2020 10:59 PM', 'D/M/YYYY h:mm A', true).isValid()).toBe(true)
   })
+  it('does not expose the normalized date after rejecting an overflow', () => {
+    const date = dayjs('2023-02-29', 'YYYY-MM-DD', true)
+    expect(date.isValid()).toBe(false)
+    expect(date.startOf('month').isValid()).toBe(false)
+    expect(date.month()).toBeNaN()
+    expect(date.date()).toBeNaN()
+  })
   it('with locale', () => {
     const input = '2018 三月 99'
     const format = 'YYYY MMMM DD'

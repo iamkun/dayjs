@@ -247,6 +247,7 @@ export default (o, C, d) => {
       // eslint-disable-next-line eqeqeq
       if (isStrict && date != this.format(format)) {
         this.$d = new Date('')
+        this.init()
       }
       // reset global locale to make parallel unit test
       locale = {}
