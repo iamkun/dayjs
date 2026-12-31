@@ -1,5 +1,6 @@
 // Plugin template from https://day.js.org/docs/en/plugin/plugin
-export default (option, dayjsClass) => {
+export default (option, dayjsClass, dayjs) => {
+  dayjs.p.preParsePostFormat = true
   const oldParse = dayjsClass.prototype.parse
   dayjsClass.prototype.parse = function (cfg) {
     if (typeof cfg.date === 'string') {
@@ -20,28 +21,5 @@ export default (option, dayjsClass) => {
     // return modified result
     const locale = this.$locale()
     return locale && locale.postformat ? locale.postformat(result) : result
-  }
-
-  const oldFromTo = dayjsClass.prototype.fromToBase
-
-  if (oldFromTo) {
-    dayjsClass.prototype.fromToBase = function (
-      input,
-      withoutSuffix,
-      instance,
-      isFrom
-    ) {
-      const locale = this.$locale() || instance.$locale()
-
-      // original format result
-      return oldFromTo.call(
-        this,
-        input,
-        withoutSuffix,
-        instance,
-        isFrom,
-        locale && locale.postformat
-      )
-    }
   }
 }
