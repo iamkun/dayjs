@@ -7,8 +7,8 @@ import localeData from '../../src/plugin/localeData'
 import '../../src/locale/ar'
 
 dayjs.extend(localeData)
-dayjs.extend(relativeTime)
 dayjs.extend(preParsePostFormat)
+dayjs.extend(relativeTime)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -37,6 +37,13 @@ it('Preparse with locale function', () => {
     const momentAR = moment().locale('ar').add(i, 'day')
     expect(dayjs(momentAR.format()).format()).toEqual(momentAR.format())
   }
+})
+
+it('localizes digits when relativeTime is loaded after preParsePostFormat', () => {
+  const start = dayjs('2025-01-01').locale('ar')
+  const end = start.add(3, 'hour')
+  expect(start.to(end)).toBe('بعد ٣ ساعات')
+  expect(end.from(start, true)).toBe('٣ ساعات')
 })
 
 it('RelativeTime: Time from X gets formatted', () => {
