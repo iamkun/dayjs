@@ -71,7 +71,8 @@ export default (o, c, d) => {
   }
 
   function fromTo(input, withoutSuffix, instance, isFrom) {
-    return proto.fromToBase(input, withoutSuffix, instance, isFrom)
+    const postFormat = d.p.preParsePostFormat && instance.$locale().postformat
+    return proto.fromToBase(input, withoutSuffix, instance, isFrom, postFormat)
   }
 
   proto.to = function (input, withoutSuffix) {
