@@ -4,6 +4,7 @@ import dayjs from '../../src'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
+import '../../src/locale/mi'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import localizedFormats from '../../src/plugin/localizedFormat'
@@ -459,4 +460,13 @@ it('parse w, ww', () => {
   const input2 = '2024-w32'
   const format2 = 'YYYY-[w]ww'
   expect(dayjs(input2, format2).format(format1)).toBe(input2)
+})
+
+
+it('parses hyphenated Maori month names', () => {
+  const fmt = 'D MMMM YYYY'
+  for (let i = 0; i < 12; i++) {
+    const text = dayjs(new Date(2024, i, 25)).locale('mi').format(fmt)
+    expect(dayjs(text, fmt, 'mi', true).isValid()).toBe(true)
+  }
 })

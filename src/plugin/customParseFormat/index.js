@@ -10,6 +10,7 @@ const match1to2 = /\d\d?/ // 0 - 99
 const matchSigned = /[+-]?\d+/ // -inf - inf
 const matchOffset = /[+-]\d\d:?(\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
 const matchWord = /\d*[^-_:/,()\s\d]+/ // Word
+const matchMonth = /\d*[^-_:,/()\s\d]+(?:-[^-_:,/()\s\d]+)*/ // Word, including hyphenated month names
 
 let locale = {}
 
@@ -102,7 +103,7 @@ const expressions = {
   ww: [match2, addInput('week')],
   M: [match1to2, addInput('month')],
   MM: [match2, addInput('month')],
-  MMM: [matchWord, function (input) {
+  MMM: [matchMonth, function (input) {
     const months = getLocalePart('months')
     const monthsShort = getLocalePart('monthsShort')
     const matchIndex = (monthsShort || months.map(_ => _.slice(0, 3))).indexOf(input) + 1
@@ -111,7 +112,7 @@ const expressions = {
     }
     this.month = (matchIndex % 12) || matchIndex
   }],
-  MMMM: [matchWord, function (input) {
+  MMMM: [matchMonth, function (input) {
     const months = getLocalePart('months')
     const matchIndex = months.indexOf(input) + 1
     if (matchIndex < 1) {
