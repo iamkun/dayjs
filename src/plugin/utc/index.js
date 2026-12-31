@@ -137,7 +137,10 @@ export default (option, Dayjs, dayjs) => {
   const oldToDate = proto.toDate
   proto.toDate = function (type) {
     if (type === 's' && this.$offset) {
-      return dayjs(this.format('YYYY-MM-DD HH:mm:ss:SSS')).toDate()
+      const d = this.$u
+        ? new Date(Date.UTC(this.$y, this.$M, this.$D, this.$H, this.$m, this.$s, this.$ms))
+        : new Date(this.$y, this.$M, this.$D, this.$H, this.$m, this.$s, this.$ms)
+      return d
     }
     return oldToDate.call(this)
   }
