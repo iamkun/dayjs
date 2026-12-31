@@ -21,6 +21,14 @@ describe('Creating', () => {
     expect(dayjs.duration().toISOString()).toBe('P0D')
     expect(dayjs.duration().asMilliseconds()).toBe(0)
   })
+  it('null and undefined', () => {
+    expect(dayjs.duration(null).toISOString()).toBe('P0D')
+    expect(dayjs.duration(null).asMilliseconds()).toBe(0)
+    expect(dayjs.duration(null, 'seconds').asMilliseconds()).toBe(0)
+    expect(dayjs.duration(undefined).toISOString()).toBe('P0D')
+    expect(dayjs.duration(1000).add(null).asMilliseconds()).toBe(1000)
+    expect(dayjs.duration(1000).subtract(null).asMilliseconds()).toBe(1000)
+  })
   it('milliseconds', () => {
     expect(dayjs.duration(1, 'ms').toISOString()).toBe('PT0.001S')
     expect(dayjs.duration(100).toISOString()).toBe('PT0.1S')

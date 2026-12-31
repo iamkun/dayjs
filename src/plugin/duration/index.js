@@ -61,9 +61,10 @@ class Duration {
   constructor(input, unit, locale) {
     this.$d = {}
     this.$l = locale
-    if (input === undefined) {
+    if (input === undefined || input === null) {
       this.$ms = 0
       this.parseFromMilliseconds()
+      return this
     }
     if (unit) {
       return wrapper(input * unitToMS[prettyUnit(unit)], this)
