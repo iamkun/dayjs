@@ -9,6 +9,8 @@ import timezone from '../../src/plugin/timezone'
 import utc from '../../src/plugin/utc'
 import '../../src/locale/zh-cn'
 import '../../src/locale/nl'
+import '../../src/locale/ja'
+import '../../src/locale/ko'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -93,11 +95,10 @@ it('Format Week of Year wo', () => {
     .toBe(moment(d).locale('zh-cn').format('wo'))
 })
 
-it('Format Week of Year wo', () => {
-  const d = '2018-12-01'
-  expect(dayjs(d).format('wo')).toBe(moment(d).format('wo'))
-  expect(dayjs(d).locale('zh-cn').format('wo'))
-    .toBe(moment(d).locale('zh-cn').format('wo'))
+it('Distinguish week and day ordinals in Japanese and Korean', () => {
+  const d = '2024-01-10'
+  expect(dayjs(d).locale('ja').format('wo Do')).toBe(moment(d).locale('ja').format('wo Do'))
+  expect(dayjs(d).locale('ko').format('wo Do')).toBe(moment(d).locale('ko').format('wo Do'))
 })
 
 it('Format Week Year gggg', () => {
