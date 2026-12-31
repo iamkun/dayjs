@@ -3,11 +3,13 @@ import moment from 'moment-timezone'
 import dayjs from '../../src'
 import timezone from '../../src/plugin/timezone'
 import customParseFormat from '../../src/plugin/customParseFormat'
+import dayOfYear from '../../src/plugin/dayOfYear'
 import utc from '../../src/plugin/utc'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
 dayjs.extend(customParseFormat)
+dayjs.extend(dayOfYear)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -25,6 +27,12 @@ const PARIS = 'Europe/Paris'
 const GUADELOUPE = 'America/Guadeloupe'
 const SYDNEY = 'Australia/Sydney'
 const LONDON = 'Europe/London'
+
+it('counts calendar days when a time zone skips a date', () => {
+  const date = dayjs.tz('2011-12-31 12:00', 'Pacific/Apia')
+  expect(date.dayOfYear()).toBe(365)
+  expect(date.dayOfYear(1).format('YYYY-MM-DD')).toBe('2011-01-01')
+})
 
 const matchMoment = (d, m) => {
   expect(d.format()).toBe(m.format())
