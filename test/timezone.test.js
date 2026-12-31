@@ -1,11 +1,13 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../src'
+import duration from '../src/plugin/duration'
 import timezone from '../src/plugin/timezone'
 import utc from '../src/plugin/utc'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
+dayjs.extend(duration)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -23,6 +25,21 @@ it('Add Time days (DST)', () => {
   // London (-60)
   expect(dayjs('2018-10-28').add(1, 'd').format()).toBe(moment('2018-10-28').add(1, 'd').format())
   expect(dayjs('2018-10-26').add(1, 'w').format()).toBe(moment('2018-10-26').add(1, 'w').format())
+})
+
+it('keeps elapsed durations in the second occurrence of a repeated hour', () => {
+  const instants = [
+    '2024-04-06T14:30:00.123Z',
+    '2024-10-27T01:30:00.123Z',
+    '2024-11-03T06:30:00.123Z'
+  ]
+  const fiveMinutes = dayjs.duration(5, 'minutes')
+  instants.forEach((instant) => {
+    const start = dayjs(instant)
+    expect(start.add(fiveMinutes).valueOf()).toBe(start.add(5, 'minutes').valueOf())
+    expect(start.subtract(fiveMinutes).valueOf()).toBe(start.subtract(5, 'minutes').valueOf())
+    expect(start.add(dayjs.duration(0)).valueOf()).toBe(start.valueOf())
+  })
 })
 
 it('Utc Offset', () => {
