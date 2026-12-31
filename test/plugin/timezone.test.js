@@ -298,6 +298,16 @@ describe('keepLocalTime', () => {
     expect(d.format()).toBe(m.format())
     expect(d.utcOffset()).toBe(m.utcOffset())
   })
+
+  it('keeps local time across DST transition when converting from UTC (#2162)', () => {
+    const beforeDst = dayjs('2022-03-13T01:59:59.123Z').utc().tz('America/Los_Angeles', true)
+    expect(beforeDst.format()).toBe('2022-03-13T01:59:59-08:00')
+    expect(beforeDst.millisecond()).toBe(123)
+
+    const afterDst = dayjs('2022-03-13T03:00:01.456Z').utc().tz('America/Los_Angeles', true)
+    expect(afterDst.format()).toBe('2022-03-13T03:00:01-07:00')
+    expect(afterDst.millisecond()).toBe(456)
+  })
 })
 
 describe('Get offsetName', () => {
@@ -580,4 +590,11 @@ it('does not throw for invalid Day.js values (regression #111.22)', () => {
 it('does not throw for invalid string in d.tz()', () => {
   expect(() => dayjs.tz('invalid', 'Europe/Skopje')).not.toThrow()
   expect(dayjs.tz('invalid', 'Europe/Skopje').isValid()).toBe(false)
+})
+
+it('preserves wall clock and earlier overlap offset in keepLocalTime across host DST', () => {
+  expect(dayjs.utc('2026-03-07 23:00').tz('America/Los_Angeles', true).format())
+    .toBe('2026-03-07T23:00:00-08:00')
+  expect(dayjs('2026-10-25T00:45:00Z').tz('Europe/Berlin').startOf('hour').format())
+    .toBe('2026-10-25T02:00:00+02:00')
 })
