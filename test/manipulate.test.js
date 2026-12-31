@@ -22,6 +22,17 @@ describe('StartOf EndOf', () => {
     })
   })
 
+  it('StartOf EndOf keeps years 0 to 99', () => {
+    const format = 'YYYY-MM-DD'
+    expect(dayjs('2028-02-15').year(50).startOf('month').format(format)).toBe('0050-02-01')
+    expect(dayjs('2028-02-15').year(50).endOf('month').format(format)).toBe('0050-02-28')
+    expect(dayjs('2028-02-15').year(50).startOf('year').format(format)).toBe('0050-01-01')
+    expect(dayjs('2028-02-15').year(50).endOf('year').format(format)).toBe('0050-12-31')
+    expect(dayjs('2028-12-15').year(99).endOf('month').format(format)).toBe('0099-12-31')
+    // year 0 is a leap year, 1900 is not
+    expect(dayjs('2028-02-29').year(0).format(format)).toBe('0000-02-29')
+  })
+
   it('StartOf EndOf Other -> no change', () => {
     expect(dayjs().startOf('otherString').valueOf()).toBe(moment().startOf('otherString').valueOf())
     expect(dayjs().endOf('otherString').valueOf()).toBe(moment().endOf('otherString').valueOf())
