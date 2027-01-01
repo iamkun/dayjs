@@ -34,7 +34,8 @@ export default (o, c, d) => {
     if (!this.$utils().u(week)) {
       return this.day(this.day() % 7 ? week : week - 7)
     }
-    return this.day() || 7
+    const day = this.day()
+    return day === 0 ? 7 : day
   }
 
   const oldStartOf = proto.startOf
