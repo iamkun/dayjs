@@ -348,3 +348,40 @@ it('utc keepLocalTime', () => {
 it('utc diff undefined edge case', () => {
   expect(dayjs().diff(undefined, 'seconds')).toBeDefined()
 })
+
+describe('chained utcOffset', () => {
+  it('keeps the instant and wall clock when utcOffset() is called twice', () => {
+    const d = dayjs('2023-08-24T19:52:00').utcOffset(480).utcOffset(600)
+    const m = moment('2023-08-24T19:52:00').utcOffset(480).utcOffset(600)
+    expect(d.format()).toBe(m.format())
+    expect(d.valueOf()).toBe(m.valueOf())
+  })
+
+  it('supports applying the same offset repeatedly', () => {
+    const d = dayjs('2024-02-17T15:14:51+08:00').utcOffset(300).utcOffset(300)
+    const m = moment('2024-02-17T15:14:51+08:00').utcOffset(300).utcOffset(300)
+    expect(d.format()).toBe(m.format())
+    expect(d.valueOf()).toBe(m.valueOf())
+  })
+
+  it('reverses the offset', () => {
+    const d = dayjs('2023-01-30T13:00:00.000Z').utcOffset(1).utcOffset(-1)
+    const m = moment('2023-01-30T13:00:00.000Z').utcOffset(1).utcOffset(-1)
+    expect(d.format()).toBe(m.format())
+    expect(d.valueOf()).toBe(m.valueOf())
+  })
+
+  it('still works when passing through utcOffset(0)', () => {
+    const d = dayjs('2023-08-24T19:52:00').utcOffset(480).utcOffset(0).utcOffset(600)
+    const m = moment('2023-08-24T19:52:00').utcOffset(480).utcOffset(0).utcOffset(600)
+    expect(d.format()).toBe(m.format())
+    expect(d.valueOf()).toBe(m.valueOf())
+  })
+
+  it('works on a UTC instance that already has an offset', () => {
+    const d = dayjs.utc('2025-03-24T11:00:00').utcOffset(540).utcOffset(8)
+    const m = moment.utc('2025-03-24T11:00:00').utcOffset(540).utcOffset(8)
+    expect(d.format()).toBe(m.format())
+    expect(d.valueOf()).toBe(m.valueOf())
+  })
+})

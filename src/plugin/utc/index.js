@@ -100,7 +100,7 @@ export default (option, Dayjs, dayjs) => {
       return ins
     }
 
-    const localTimezoneOffset = this.$u
+    const localTimezoneOffset = (this.$u || !u(this.$offset))
       ? this.toDate().getTimezoneOffset() : -1 * this.utcOffset()
     ins = this.local().add(offset + localTimezoneOffset, MIN)
     ins.$offset = offset
