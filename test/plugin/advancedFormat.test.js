@@ -8,6 +8,9 @@ import weekYear from '../../src/plugin/weekYear'
 import timezone from '../../src/plugin/timezone'
 import utc from '../../src/plugin/utc'
 import '../../src/locale/zh-cn'
+import '../../src/locale/zh-hk'
+import '../../src/locale/zh-tw'
+import '../../src/locale/zh'
 import '../../src/locale/nl'
 
 dayjs.extend(utc)
@@ -35,6 +38,19 @@ it('Format empty string', () => {
 
 it('Format Quarter Q', () => {
   expect(dayjs().format('Q')).toBe(moment().format('Q'))
+})
+
+it('Format Quarter Ordinal Qo', () => {
+  const quarterStarts = ['2018-01-01', '2018-04-01', '2018-07-01', '2018-10-01']
+  quarterStarts.forEach((d) => {
+    expect(dayjs(d).format('Qo')).toBe(moment(d).format('Qo'))
+    expect(dayjs(d).locale('zh-cn').format('Qo'))
+      .toBe(moment(d).locale('zh-cn').format('Qo'))
+    expect(dayjs(d).locale('zh-hk').format('Qo')).toBe(dayjs(d).format('Q'))
+    expect(dayjs(d).locale('zh-tw').format('Qo')).toBe(dayjs(d).format('Q'))
+    expect(dayjs(d).locale('zh').format('Qo')).toBe(dayjs(d).format('Q'))
+  })
+  expect(dayjs('2018-01-01').format('[Qo]')).toBe('Qo')
 })
 
 it('Format Timestamp X x', () => {
