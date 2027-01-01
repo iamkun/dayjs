@@ -104,6 +104,20 @@ describe('preparse and postformat', () => {
     it('postformat should work on dayjs.fn.from', () =>
       expect(start.from(t1, true)).toBe('@ minutes'))
 
+    it('lets relative time callbacks select a plural form before formatting digits', () => {
+      const locale = {
+        ...localeCustomizations,
+        name: 'symbol-plural',
+        relativeTime: {
+          ...en.relativeTime,
+          mm: n => (n === 2 ? 'a pair of minutes' : `${n} minutes`)
+        }
+      }
+      const localStart = start.locale(locale)
+      expect(localStart.to(t1, true)).toBe('a pair of minutes')
+      expect(localStart.to(start.add(3, 'minute'), true)).toBe('# minutes')
+    })
+
     const t2 = dayjs().add(6, 'd')
     it('postformat should work on dayjs.fn.fromNow', () =>
       expect(t2.fromNow(true)).toBe('^ days'))

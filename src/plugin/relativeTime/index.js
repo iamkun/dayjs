@@ -46,19 +46,17 @@ export default (o, c, d) => {
           ? d(input).diff(instance, t.d, true)
           : instance.diff(input, t.d, true)
       }
-      let abs = (o.rounding || Math.round)(Math.abs(result))
+      const abs = (o.rounding || Math.round)(Math.abs(result))
       isFuture = result > 0
       if (abs <= t.r || !t.r) {
         if (abs <= 1 && i > 0) t = T[i - 1] // 1 minutes -> a minute, 0 seconds -> 0 second
         const format = loc[t.l]
-        if (postFormat) {
-          abs = postFormat(`${abs}`)
-        }
         if (typeof format === 'string') {
           out = format.replace('%d', abs)
         } else {
           out = format(abs, withoutSuffix, t.l, isFuture)
         }
+        if (postFormat) out = postFormat(out)
         break
       }
     }
