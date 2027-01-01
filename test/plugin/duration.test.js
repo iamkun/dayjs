@@ -108,6 +108,38 @@ describe('Parse ISO string', () => {
   it('Invalid ISO string', () => {
     expect(dayjs.duration('Invalid').toISOString()).toBe('P0D')
   })
+  it('ISO string with leading sign', () => {
+    const negDay = dayjs.duration('-P1D')
+    expect(negDay.asMilliseconds()).toBe(-86400000)
+    expect(negDay.toISOString()).toBe('-P1D')
+    expect(negDay.days()).toBe(-1)
+    expect(negDay.years()).toBe(0)
+
+    const posDay = dayjs.duration('+P1D')
+    expect(posDay.asMilliseconds()).toBe(86400000)
+    expect(posDay.toISOString()).toBe('P1D')
+
+    expect(dayjs.duration('-PT1H').asMilliseconds()).toBe(-3600000)
+    expect(dayjs.duration('-PT1H').toISOString()).toBe('-PT1H')
+
+    const negDayHours = dayjs.duration('-P1DT2H')
+    expect(negDayHours.asMilliseconds()).toBe(-93600000)
+    expect(negDayHours.toISOString()).toBe('-P1DT2H')
+
+    expect(dayjs.duration('-P1Y').asMilliseconds()).toBe(-31536000000)
+    expect(dayjs.duration('-P1Y').toISOString()).toBe('-P1Y')
+
+    expect(dayjs.duration('P-1D').asMilliseconds()).toBe(-86400000)
+    expect(dayjs.duration('P-1D').toISOString()).toBe('-P1D')
+
+    expect(dayjs.duration('-P0D').asMilliseconds()).toBe(0)
+    expect(dayjs.duration('-P0D').toISOString()).toBe('P0D')
+
+    // Round-trip negative durations through toISOString()
+    const iso = dayjs.duration(-93600000).toISOString()
+    expect(iso).toBe('-P1DT2H')
+    expect(dayjs.duration(iso).asMilliseconds()).toBe(-93600000)
+  })
 })
 
 it('Is duration', () => {
