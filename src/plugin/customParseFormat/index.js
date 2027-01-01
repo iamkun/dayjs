@@ -7,6 +7,7 @@ const match2 = /\d\d/ // 00 - 99
 const match3 = /\d{3}/ // 000 - 999
 const match4 = /\d{4}/ // 0000 - 9999
 const match1to2 = /\d\d?/ // 0 - 99
+const matchMeridiem = /^\D*?[ap]m/i // Do not skip minutes when trying an hour-only format
 const matchSigned = /[+-]?\d+/ // -inf - inf
 const matchOffset = /[+-]\d\d:?(\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
 const matchWord = /\d*[^-_:/,()\s\d]+/ // Word
@@ -47,7 +48,7 @@ const meridiemMatch = (input, isLowerCase) => {
   let isAfternoon
   const { meridiem } = locale
   if (!meridiem) {
-    isAfternoon = input === (isLowerCase ? 'pm' : 'PM')
+    isAfternoon = /pm$/i.test(input)
   } else {
     for (let i = 1; i <= 24; i += 1) {
       // todo: fix input === meridiem(i, 0, isLowerCase)
@@ -153,7 +154,10 @@ function makeParser(format) {
     const regex = parseTo && parseTo[0]
     const parser = parseTo && parseTo[1]
     if (parser) {
-      array[i] = { regex, parser }
+      const useAmPm = (token === 'A' || token === 'a') && !locale.meridiem
+      // Let the matcher consume whitespace so a missing space cannot eat the A or P.
+      if (useAmPm && /^\s+$/.test(array[i - 1])) array[i - 1] = ''
+      array[i] = { regex: useAmPm ? matchMeridiem : regex, parser }
     } else {
       array[i] = token.replace(/^\[|\]$/g, '')
     }
