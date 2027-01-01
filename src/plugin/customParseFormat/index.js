@@ -43,12 +43,16 @@ const getLocalePart = (name) => {
     part.indexOf ? part : part.s.concat(part.f)
   )
 }
-const meridiemMatch = (input, isLowerCase) => {
+const meridiemMatch = (input, isLowerCase, hours, minutes) => {
   let isAfternoon
   const { meridiem } = locale
   if (!meridiem) {
     isAfternoon = input === (isLowerCase ? 'pm' : 'PM')
   } else {
+    // A period such as 中午 spans 11 AM and noon. Match the parsed hour first.
+    const hour = hours % 12
+    if (input.indexOf(meridiem(hour, minutes, isLowerCase)) > -1) return false
+    if (input.indexOf(meridiem(hour + 12, minutes, isLowerCase)) > -1) return true
     for (let i = 1; i <= 24; i += 1) {
       // todo: fix input === meridiem(i, 0, isLowerCase)
       if (input.indexOf(meridiem(i, 0, isLowerCase)) > -1) {
@@ -61,10 +65,11 @@ const meridiemMatch = (input, isLowerCase) => {
 }
 const expressions = {
   A: [matchWord, function (input) {
-    this.afternoon = meridiemMatch(input, false)
+    this.meridiem = input
   }],
   a: [matchWord, function (input) {
-    this.afternoon = meridiemMatch(input, true)
+    this.meridiem = input
+    this.lowerCase = true
   }],
   Q: [match1, function (input) {
     this.month = ((input - 1) * 3) + 1
@@ -129,9 +134,10 @@ const expressions = {
 }
 
 function correctHours(time) {
-  const { afternoon } = time
+  const { meridiem, lowerCase = false, hours, minutes = 0 } = time
+  if (!meridiem) return
+  const afternoon = meridiemMatch(meridiem, lowerCase, hours, minutes)
   if (afternoon !== undefined) {
-    const { hours } = time
     if (afternoon) {
       if (hours < 12) {
         time.hours += 12
@@ -139,7 +145,6 @@ function correctHours(time) {
     } else if (hours === 12) {
       time.hours = 0
     }
-    delete time.afternoon
   }
 }
 

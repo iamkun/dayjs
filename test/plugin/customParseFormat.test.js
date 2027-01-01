@@ -337,6 +337,13 @@ describe('Array format support', () => {
 describe('meridiem locale', () => {
   const format = 'YYYY年M月D日Ah点mm分ss秒'
   const format2 = 'YYYY-MM-DD HH:mm:ss'
+  it('distinguishes the two hours labelled 中午 across noon', () => {
+    ['11:30', '12:30'].forEach((clock) => {
+      const input = `2018-05-02 ${clock}:00`
+      const date = dayjs(input).locale('zh-cn').format(format)
+      expect(dayjs(date, format, 'zh-cn', true).format(format2)).toBe(input)
+    })
+  })
   it('AM', () => {
     const input = '2018-05-02 01:02:03'
     const date = dayjs(input).locale('zh-cn').format(format)
