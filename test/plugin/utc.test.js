@@ -1,6 +1,7 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import '../../src/locale/fr'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import utc from '../../src/plugin/utc'
 
@@ -210,6 +211,17 @@ describe('UTC and local', () => {
 
 
 describe('UTC with customParseFormat', () => {
+  it('parses localized dates with optional strict mode', () => {
+    dayjs.extend(customParseFormat)
+    const date = '2 février 2020'
+    const format = 'D MMMM YYYY'
+    const expected = '2020-02-02T00:00:00Z'
+
+    expect(dayjs.utc(date, format, 'fr').format()).toBe(expected)
+    expect(dayjs.utc(date, format, 'fr', true).format()).toBe(expected)
+    expect(dayjs.utc(` ${date}`, format, 'fr', true).isValid()).toBe(false)
+  })
+
   it('Custom Parse Format', () => {
     dayjs.extend(customParseFormat)
     const instant = dayjs.utc('2011-02-02 03:04:05', 'YYYY-MM-DD HH:mm:ss')
