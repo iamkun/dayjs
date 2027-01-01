@@ -49,11 +49,39 @@ const meridiemMatch = (input, isLowerCase) => {
   if (!meridiem) {
     isAfternoon = input === (isLowerCase ? 'pm' : 'PM')
   } else {
+    const labelOf = hour => meridiem(hour, 0, isLowerCase)
+    let matchedHour
+    // Prefer an exact match so labels that share a character
+    // (e.g. 午前 / 午後) cannot collide via indexOf.
     for (let i = 1; i <= 24; i += 1) {
-      // todo: fix input === meridiem(i, 0, isLowerCase)
-      if (input.indexOf(meridiem(i, 0, isLowerCase)) > -1) {
-        isAfternoon = i > 12
+      if (input === labelOf(i)) {
+        matchedHour = i
         break
+      }
+    }
+    if (matchedHour === undefined) {
+      for (let i = 1; i <= 24; i += 1) {
+        const label = labelOf(i)
+        if (label && input.indexOf(label) > -1) {
+          matchedHour = i
+          break
+        }
+      }
+    }
+    if (matchedHour !== undefined) {
+      const label = labelOf(matchedHour)
+      // A label is afternoon if its first match is after noon, or at
+      // noon when the locale continues using it after noon (e.g. ja 午後,
+      // ko 오후). Labels that also cover early morning hours (e.g. bn-bd
+      // রাত for 0..3 and 20..23) match before noon and stay morning.
+      isAfternoon = matchedHour > 12
+      if (!isAfternoon && matchedHour === 12) {
+        for (let h = 13; h <= 23; h += 1) {
+          if (labelOf(h) === label) {
+            isAfternoon = true
+            break
+          }
+        }
       }
     }
   }
