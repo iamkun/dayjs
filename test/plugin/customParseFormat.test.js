@@ -4,6 +4,7 @@ import dayjs from '../../src'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
+import '../../src/locale/mi'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import localizedFormats from '../../src/plugin/localizedFormat'
@@ -281,6 +282,17 @@ it('correctly parse ordinal', () => {
     .toBe(momentCN.format(displayFormatWithLocale))
   expect(dayjsCN.locale())
     .toBe(momentCN.locale())
+})
+
+it('parse hyphenated month names with locale in argument', () => {
+  const format = 'D MMMM YYYY'
+  for (let i = 0; i < 12; i += 1) {
+    const input = dayjs(new Date(2024, i, 25)).locale('mi').format(format)
+    expect(dayjs(input, format, 'mi', true).isValid()).toBe(true)
+    expect(dayjs(input, format, 'mi').month()).toBe(i)
+  }
+  expect(dayjs('25 Whi-nu 2024', 'D MMM YYYY', 'mi', true).isValid()).toBe(true)
+  expect(dayjs('25 Whi-nu 2024', 'D MMM YYYY', 'mi').month()).toBe(9)
 })
 
 describe('month function locale', () => {

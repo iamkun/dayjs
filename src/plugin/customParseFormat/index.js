@@ -43,6 +43,23 @@ const getLocalePart = (name) => {
     part.indexOf ? part : part.s.concat(part.f)
   )
 }
+
+// Month names can contain characters matchWord stops at (e.g. the hyphens in
+// Māori month names like 'Poutū-te-rangi'), so match the locale's own month
+// names directly, longest first so a name that prefixes another still wins.
+const getMonthRegex = (token) => {
+  const months = getLocalePart('months')
+  if (!months) return matchWord
+  const names = token === 'MMM'
+    ? (getLocalePart('monthsShort') || months.map(_ => _.slice(0, 3)))
+    : months
+  const pattern = names.slice()
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|')
+  return pattern ? new RegExp(`^(${pattern})`) : matchWord
+}
 const meridiemMatch = (input, isLowerCase) => {
   let isAfternoon
   const { meridiem } = locale
@@ -150,7 +167,9 @@ function makeParser(format) {
   for (let i = 0; i < length; i += 1) {
     const token = array[i]
     const parseTo = expressions[token]
-    const regex = parseTo && parseTo[0]
+    const regex = (token === 'MMM' || token === 'MMMM')
+      ? getMonthRegex(token)
+      : parseTo && parseTo[0]
     const parser = parseTo && parseTo[1]
     if (parser) {
       array[i] = { regex, parser }
