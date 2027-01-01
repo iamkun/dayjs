@@ -29,6 +29,12 @@ it('Warning Passing Unix timestamp as a String not Number', () => {
   expect(consoleSpy).toHaveBeenCalledWith('To parse a Unix timestamp like 1231231231231, you should pass it as a Number. https://day.js.org/docs/en/parse/unix-timestamp-milliseconds')
 })
 
+it('does not mistake a date with an hour for a Unix timestamp', () => {
+  const consoleSpy = jest.spyOn(console, 'warn').mockClear()
+  expect(dayjs('2024-06-15T09').isValid()).toBe(true)
+  expect(consoleSpy).not.toHaveBeenCalled()
+})
+
 it('Warning Enable customParseFormat plugin while passing the second format parameter', () => {
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('2020', 'YYYY')
