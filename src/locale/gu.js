@@ -18,8 +18,8 @@ const locale = {
     LLLL: 'dddd, D MMMM YYYY, A h:mm વાગ્યે'
   },
   relativeTime: {
-    future: '%s મા',
-    past: '%s પેહલા',
+    future: '%sમાં',
+    past: '%s પહેલાં',
     s: 'અમુક પળો',
     m: 'એક મિનિટ',
     mm: '%d મિનિટ',
@@ -27,8 +27,8 @@ const locale = {
     hh: '%d કલાક',
     d: 'એક દિવસ',
     dd: '%d દિવસ',
-    M: 'એક મહિનો',
-    MM: '%d મહિનો',
+    M: (number, withoutSuffix) => (withoutSuffix ? 'એક મહિનો' : 'એક મહિના'),
+    MM: '%d મહિના',
     y: 'એક વર્ષ',
     yy: '%d વર્ષ'
   }
