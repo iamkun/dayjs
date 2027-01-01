@@ -2,9 +2,11 @@ import moment from 'moment'
 import MockDate from 'mockdate'
 import dayjs from '../../src'
 import relativeTime from '../../src/plugin/relativeTime'
+import localizedFormat from '../../src/plugin/localizedFormat'
 import '../../src/locale/cs'
 
 dayjs.extend(relativeTime)
+dayjs.extend(localizedFormat)
 
 beforeEach(() => {
   MockDate.set(new Date())
@@ -12,6 +14,15 @@ beforeEach(() => {
 
 afterEach(() => {
   MockDate.reset()
+})
+
+it('Format month with locale function', () => {
+  const date = dayjs('2026-10-16T13:30:00').locale('cs')
+  expect(date.format('D. MMMM YYYY')).toBe('16. října 2026')
+  expect(date.format('LL')).toBe('16. října 2026')
+  expect(date.format('LLL')).toBe('16. října 2026 13:30')
+  expect(date.format('LLLL')).toBe('pátek 16. října 2026 13:30')
+  expect(date.format('MMMM')).toBe('říjen')
 })
 
 it('RelativeTime: Time from X', () => {
