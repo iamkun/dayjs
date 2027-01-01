@@ -141,6 +141,13 @@ it('Constructor from Object UTC', () => {
   }
 })
 
+it('preserves day zero for the last day of the previous month', () => {
+  const leapDay = { year: 2024, month: 2, date: 0 }
+  expect(dayjs(leapDay).format('YYYY-MM-DD')).toBe('2024-02-29')
+  expect(dayjs.utc(leapDay).format('YYYY-MM-DD')).toBe('2024-02-29')
+  expect(dayjs({ year: 2024, month: 0, day: 0 }).format('YYYY-MM-DD')).toBe('2023-12-31')
+})
+
 it('Constructor from null should return Invalid Date', () => {
   expect(dayjs(null).isValid()).toBe(false)
   expect(moment(null).isValid()).toBe(false)
