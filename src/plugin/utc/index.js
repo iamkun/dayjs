@@ -80,13 +80,17 @@ export default (option, Dayjs, dayjs) => {
       }
       return oldUtcOffset.call(this)
     }
+    let offset
     if (typeof input === 'string') {
-      input = offsetFromString(input)
-      if (input === null) {
+      // offsetFromString already returns minutes, so the hours shortcut
+      // below must not apply (e.g. '+00:15' is 15 minutes, not 15 hours).
+      offset = offsetFromString(input)
+      if (offset === null) {
         return this
       }
+    } else {
+      offset = Math.abs(input) <= 16 ? input * 60 : input
     }
-    const offset = Math.abs(input) <= 16 ? input * 60 : input
 
     if (offset === 0) {
       return this.utc(keepLocalTime)
