@@ -104,6 +104,50 @@ it('timezone with no hour', () => {
   expect(dayjs(input, format).valueOf()).toBe(moment(input, format).valueOf())
 })
 
+describe('Strict mode with timezone offset', () => {
+  it('accepts valid numeric and zulu timezone offsets', () => {
+    const cases = [
+      ['20241224 061500 +0600', 'YYYYMMDD HHmmss ZZ', '2024-12-24T00:15:00.000Z'],
+      ['2024-12-24T23:30:00+06:00', 'YYYY-MM-DDTHH:mm:ssZ', '2024-12-24T17:30:00.000Z'],
+      ['2024-12-24T01:30:00-05:30', 'YYYY-MM-DDTHH:mm:ssZ', '2024-12-24T07:00:00.000Z'],
+      ['2021-01-26T15:38:43.000Z', 'YYYY-MM-DDTHH:mm:ss.SSSZ', '2021-01-26T15:38:43.000Z'],
+      ['2020-12-01T20:00:00+09', 'YYYY-MM-DD[T]HH:mm:ssZZ', '2020-12-01T11:00:00.000Z'],
+      ['20240229 021500 +0600', 'YYYYMMDD HHmmss ZZ', '2024-02-28T20:15:00.000Z'],
+      ['2024-03-31 02:15:00 +0600', 'YYYY-MM-DD HH:mm:ss ZZ', '2024-03-30T20:15:00.000Z'],
+      ['Z 2024-08-19T10:30:00+06:00', '[Z] YYYY-MM-DDTHH:mm:ssZ', '2024-08-19T04:30:00.000Z']
+    ]
+    cases.forEach(([input, format, expectedIso]) => {
+      const result = dayjs(input, format, true)
+      expect(result.isValid()).toBe(true)
+      expect(result.toISOString()).toBe(expectedIso)
+      expect(result.valueOf()).toBe(moment(input, format, true).valueOf())
+    })
+  })
+
+  it('rejects overflow calendar/time fields and malformed inputs', () => {
+    expect(dayjs('20240230 061500 +0000', 'YYYYMMDD HHmmss ZZ').isValid()).toBe(true)
+    const invalidCases = [
+      ['20240230 061500 +0000', 'YYYYMMDD HHmmss ZZ'],
+      ['20240230 021500 +0600', 'YYYYMMDD HHmmss ZZ'],
+      ['20230229 061500 +0600', 'YYYYMMDD HHmmss ZZ'],
+      ['2024-12-24 25:00:00 +0600', 'YYYY-MM-DD HH:mm:ss ZZ'],
+      ['2024-12-4 06:15:00 +0600', 'YYYY-MM-DD HH:mm:ss ZZ'],
+      ['2024-12-24 06:15:00 +0600 extra', 'YYYY-MM-DD HH:mm:ss ZZ'],
+      ['2024-12-24 06:15:00 +06:', 'YYYY-MM-DD HH:mm:ss Z'],
+      ['2024-02-30T06:15:00Z', 'YYYY-MM-DDTHH:mm:ss[Z]']
+    ]
+    invalidCases.forEach(([input, format]) => {
+      expect(dayjs(input, format, true).isValid()).toBe(false)
+      expect(moment(input, format, true).isValid()).toBe(false)
+    })
+  })
+
+  it('validates locale month names with timezone offsets', () => {
+    expect(dayjs('2018 三月 12 +0800', 'YYYY MMMM DD ZZ', 'zh-cn', true).isValid()).toBe(true)
+    expect(dayjs('2018 三月 99 +0800', 'YYYY MMMM DD ZZ', 'zh-cn', true).isValid()).toBe(false)
+  })
+})
+
 describe('Timezone Offset', () => {
   it('timezone with 2-digit offset', () => {
     const input = '2020-12-01T20:00:00+09'
