@@ -1,6 +1,25 @@
 // Latvian [lv]
 import dayjs from 'dayjs'
 
+const units = {
+  m: ['minūte', 'minūtes', 'minūšu', 'minūtes', 'minūtēm'],
+  h: ['stunda', 'stundas', 'stundu', 'stundas', 'stundām'],
+  d: ['diena', 'dienas', 'dienu', 'dienas', 'dienām'],
+  M: ['mēnesis', 'mēneši', 'mēnešu', 'mēneša', 'mēnešiem'],
+  y: ['gads', 'gadi', 'gadu', 'gada', 'gadiem']
+}
+
+function relativeTime(number, withoutSuffix, key) {
+  const [one, many, genitive, oneWithSuffix, manyWithSuffix] = units[key[0]]
+  const singular = withoutSuffix ? one : oneWithSuffix
+  if (key.length === 1) return singular
+  const lastTwo = number % 100
+  if (number % 10 === 1 && lastTwo !== 11) return `${number} ${singular}`
+  if (!withoutSuffix) return `${number} ${manyWithSuffix}`
+  const useGenitive = number % 10 === 0 || (lastTwo >= 11 && lastTwo <= 19)
+  return `${number} ${useGenitive ? genitive : many}`
+}
+
 const locale = {
   name: 'lv',
   weekdays: 'svētdiena_pirmdiena_otrdiena_trešdiena_ceturtdiena_piektdiena_sestdiena'.split('_'),
@@ -21,17 +40,17 @@ const locale = {
   relativeTime: {
     future: 'pēc %s',
     past: 'pirms %s',
-    s: 'dažām sekundēm',
-    m: 'minūtes',
-    mm: '%d minūtēm',
-    h: 'stundas',
-    hh: '%d stundām',
-    d: 'dienas',
-    dd: '%d dienām',
-    M: 'mēneša',
-    MM: '%d mēnešiem',
-    y: 'gada',
-    yy: '%d gadiem'
+    s: (number, withoutSuffix) => (withoutSuffix ? 'dažas sekundes' : 'dažām sekundēm'),
+    m: relativeTime,
+    mm: relativeTime,
+    h: relativeTime,
+    hh: relativeTime,
+    d: relativeTime,
+    dd: relativeTime,
+    M: relativeTime,
+    MM: relativeTime,
+    y: relativeTime,
+    yy: relativeTime
   }
 }
 
