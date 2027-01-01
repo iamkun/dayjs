@@ -282,6 +282,16 @@ describe('UTC Offset', () => {
     expect(daysJS.utcOffset()).toEqual(momentJS.utcOffset())
   })
 
+  it('get utc offset with a string value under 16 minutes, format: HH:mm', () => {
+    const time = '2021-02-28 19:40:10'
+    const daysJS = dayjs(time).utc().utcOffset('+00:15', true)
+    const momentJS = moment(time).utc(true).utcOffset('+00:15', true)
+
+    expect(daysJS.toISOString()).toEqual(momentJS.toISOString())
+    expect(daysJS.utcOffset()).toEqual(15)
+    expect(dayjs(time).utc().utcOffset('-00:15', true).utcOffset()).toEqual(-15)
+  })
+
   it('get utc offset with an invalid string value, value: random', () => {
     const time = '2021-02-28 19:40:10'
     const daysJS = dayjs(time, { utc: true }).utc(true).utcOffset('random')
