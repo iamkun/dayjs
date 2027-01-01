@@ -77,6 +77,29 @@ it('recognizes noon in small letters', () => {
   expect(dayjs(input, format).valueOf()).toBe(moment(input, format).valueOf())
 })
 
+it('requires a complete AM or PM marker and checks case in strict mode', () => {
+  expect(dayjs('12 M', 'h A').isValid()).toBe(false)
+  expect(dayjs('12   pm', 'h A').hour()).toBe(12)
+  expect(dayjs('12 pm', 'h A', true).isValid()).toBe(false)
+})
+
+it('allows missing space before AM or PM only in loose mode', () => {
+  expect(dayjs('12AM', 'h A').hour()).toBe(0)
+  expect(dayjs('12PM', 'h A').hour()).toBe(12)
+  expect(dayjs('12PM', 'h A', true).isValid()).toBe(false)
+})
+
+it('parses PM after a date with a T separator', () => {
+  const parsed = dayjs('2019-01-01T12:34PM', 'YYYY-MM-DDThh:mmA', true)
+  expect(parsed.format('HH:mm')).toBe('12:34')
+  expect(dayjs('2019-01-01T12 pm', 'YYYY-MM-DDTh a', true).hour()).toBe(12)
+})
+
+it('keeps the literal after an AM or PM marker separate', () => {
+  expect(dayjs('12 AMZ', 'h A[Z]', true).format('HH:mm')).toBe('00:00')
+  expect(dayjs('12 PMZ', 'h A[Z]', true).format('HH:mm')).toBe('12:00')
+})
+
 describe('parse localizedFormats', () => {
   ['zh-cn', 'ru', 'uk', 'en'].forEach((lo) => {
     it(`Locale: ${lo}`, () => {
@@ -316,6 +339,15 @@ describe('Strict mode', () => {
 })
 
 describe('Array format support', () => {
+  it('parses AM and PM with or without a space in a format array', () => {
+    const formats = ['h:mm A', 'h A', 'hA', 'h:mmA', 'h:mm a', 'h a', 'ha', 'h:mma']
+    expect(dayjs('12PM', formats).format('HH:mm')).toBe('12:00')
+    expect(dayjs('12:30PM', formats).format('HH:mm')).toBe('12:30')
+    expect(dayjs('3:45pm', formats).format('HH:mm')).toBe('15:45')
+    expect(dayjs('12AM', formats).format('HH:mm')).toBe('00:00')
+    expect(dayjs('12 PM', formats).format('HH:mm')).toBe('12:00')
+    expect(dayjs('3:45PM', ['h A', 'h:mmA']).format('HH:mm')).toBe('15:45')
+  })
   it('second ok', () => {
     const input = '2012-05-28'
     const format = ['YYYY', 'YYYY-MM-DD']
