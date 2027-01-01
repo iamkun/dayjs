@@ -20,7 +20,10 @@ export default (o, c, d) => {
   }
   d.en.relativeTime = relObj
   proto.fromToBase = (input, withoutSuffix, instance, isFrom, postFormat) => {
-    const loc = instance.$locale().relativeTime || relObj
+    const other = d(input)
+    const locale = instance.$locale()
+    if (!instance.isValid() || !other.isValid()) return locale.invalidDate || C.INVALID_DATE_STRING
+    const loc = locale.relativeTime || relObj
     const T = o.thresholds || [
       { l: 's', r: 44, d: C.S },
       { l: 'm', r: 89 },
@@ -43,8 +46,8 @@ export default (o, c, d) => {
       let t = T[i]
       if (t.d) {
         result = isFrom
-          ? d(input).diff(instance, t.d, true)
-          : instance.diff(input, t.d, true)
+          ? other.diff(instance, t.d, true)
+          : instance.diff(other, t.d, true)
       }
       let abs = (o.rounding || Math.round)(Math.abs(result))
       isFuture = result > 0

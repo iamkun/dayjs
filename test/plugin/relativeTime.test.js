@@ -86,6 +86,20 @@ it('Time to X', () => {
   expect(dayjs().to(dayjs().subtract(3, 'year'))).toBe(moment().to(moment().subtract(3, 'year')))
 })
 
+it('uses the receiver locale when either relative date is invalid', () => {
+  const d = dayjs('2024-07-15')
+  const invalid = dayjs(null)
+  const label = invalid.format()
+  expect(d.from(invalid)).toBe(label)
+  expect(d.to(null, true)).toBe(label)
+  expect(invalid.from(d, true)).toBe(label)
+  expect(invalid.to(d)).toBe(label)
+  expect(invalid.fromNow()).toBe(label)
+  expect(invalid.toNow()).toBe(label)
+  const local = d.locale({ name: 'relative-invalid', invalidDate: 'bad date' })
+  expect(local.from(invalid)).toBe('bad date')
+})
+
 it('Locale Function', () => {
   // e.g. in ru locale, m: x minute require additional processing
   // and provides as a function instead of a string
