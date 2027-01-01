@@ -70,14 +70,17 @@ const meridiemMatch = (input, isLowerCase) => {
     }
     if (matchedHour !== undefined) {
       const label = labelOf(matchedHour)
-      // A label is afternoon if the locale uses it for any hour after
-      // noon. `i > 12` was wrong: Japanese/Korean switch to 午後/오후
-      // at hour 12, so the first match was classified as morning.
-      isAfternoon = false
-      for (let h = 13; h <= 23; h += 1) {
-        if (labelOf(h) === label) {
-          isAfternoon = true
-          break
+      // A label is afternoon if its first match is after noon, or at
+      // noon when the locale continues using it after noon (e.g. ja 午後,
+      // ko 오후). Labels that also cover early morning hours (e.g. bn-bd
+      // রাত for 0..3 and 20..23) match before noon and stay morning.
+      isAfternoon = matchedHour > 12
+      if (!isAfternoon && matchedHour === 12) {
+        for (let h = 13; h <= 23; h += 1) {
+          if (labelOf(h) === label) {
+            isAfternoon = true
+            break
+          }
         }
       }
     }

@@ -6,6 +6,7 @@ import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
 import '../../src/locale/ja'
 import '../../src/locale/ko'
+import '../../src/locale/bn-bd'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import localizedFormats from '../../src/plugin/localizedFormat'
@@ -361,6 +362,11 @@ describe('meridiem locale', () => {
   it('parses Korean 오후 as afternoon', () => {
     expect(dayjs('9:00 오후', 'h:mm A', 'ko').hour()).toBe(21)
     expect(dayjs('9:00 오전', 'h:mm A', 'ko').hour()).toBe(9)
+  })
+
+  it('preserves early-morning bn-bd রাত hours', () => {
+    expect(dayjs('1:00 রাত', 'h:mm A', 'bn-bd').hour()).toBe(1)
+    expect(dayjs('12:00 রাত', 'h:mm A', 'bn-bd').hour()).toBe(0)
   })
 })
 
