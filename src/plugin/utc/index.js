@@ -97,6 +97,8 @@ export default (option, Dayjs, dayjs) => {
     if (keepLocalTime) {
       ins.$offset = offset
       ins.$u = false
+      ins.$x = { ...ins.$x }
+      delete ins.$x.$timezone
       return ins
     }
 
