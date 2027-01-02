@@ -1,6 +1,7 @@
 import MockDate from 'mockdate'
 import moment from 'moment'
 import dayjs from '../../src'
+import '../../src/locale/fi'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
@@ -30,6 +31,20 @@ it('parse padded string', () => {
   const input = '2018-05-02 01:02:03.004 AM +01:00'
   const format = 'YYYY-MM-DD HH:mm:ss.SSS A Z'
   expect(dayjs(input, format).valueOf()).toBe(moment(input, format).valueOf())
+})
+
+it('keeps the Finnish LL suffix separate from the month name', () => {
+  const date = dayjs('2024-06-15').locale('fi')
+  expect(dayjs(date.format('LL'), 'LL', 'fi', true).valueOf()).toBe(date.valueOf())
+})
+
+it('keeps escaped text separate from the meridiem', () => {
+  const input = '1:30 PM.'
+  const format = 'h:mm A[.]'
+  expect(dayjs(input, format).hour()).toBe(13)
+  expect(dayjs(input, format, true).format('HH:mm')).toBe('13:30')
+  expect(dayjs('1:30 pm. local time', 'h:mm a[. local time]', true).format('HH:mm')).toBe('13:30')
+  expect(dayjs('1:30 PM', format, true).isValid()).toBe(false)
 })
 
 it('parse string for MMM month format', () => {

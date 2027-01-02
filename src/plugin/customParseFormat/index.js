@@ -153,7 +153,9 @@ function makeParser(format) {
     const regex = parseTo && parseTo[0]
     const parser = parseTo && parseTo[1]
     if (parser) {
-      array[i] = { regex, parser }
+      const next = array[i + 1]
+      const suffix = regex === matchWord && next && next[0] === '[' && next.slice(1, -1)
+      array[i] = { regex, parser, suffix }
     } else {
       array[i] = token.replace(/^\[|\]$/g, '')
     }
@@ -165,10 +167,18 @@ function makeParser(format) {
       if (typeof token === 'string') {
         start += token.length
       } else {
-        const { regex, parser } = token
+        const { regex, parser, suffix } = token
         const part = input.slice(start)
         const match = regex.exec(part)
-        const value = match[0]
+        let value = match[0]
+        if (suffix) {
+          // A word can consume all or part of the next literal, e.g. Finnish MMMM[ta].
+          const end = match.index + value.length
+          const index = part.lastIndexOf(suffix, end)
+          if (index > match.index && index + suffix.length >= end) {
+            value = part.slice(match.index, index)
+          }
+        }
         parser.call(time, value)
         input = input.replace(value, '')
       }
