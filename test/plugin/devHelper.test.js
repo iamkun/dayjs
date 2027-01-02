@@ -23,6 +23,13 @@ it('Warning: passing Year as a Number will be parsed as a Unix timestamp', () =>
   expect(consoleSpy).toHaveBeenCalledWith('Guessing you may want to parse the Year 2020, you should pass it as a String 2020, not a Number. Otherwise, 2020 will be treated as a Unix timestamp')
 })
 
+it('does not mistake negative or fractional timestamps for four-digit years', () => {
+  const consoleSpy = jest.spyOn(console, 'warn').mockClear()
+  dayjs(-123)
+  dayjs(1.25)
+  expect(consoleSpy).not.toHaveBeenCalled()
+})
+
 it('Warning Passing Unix timestamp as a String not Number', () => {
   const consoleSpy = jest.spyOn(console, 'warn')
   dayjs('1231231231231')

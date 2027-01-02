@@ -9,7 +9,7 @@ export default (o, c, d) => {
       if (typeof date === 'string' && date.length === 13) {
         console.warn(`To parse a Unix timestamp like ${date}, you should pass it as a Number. https://day.js.org/docs/en/parse/unix-timestamp-milliseconds`)
       }
-      if (typeof date === 'number' && String(date).length === 4) {
+      if (typeof date === 'number' && /^\d{4}$/.test(date)) {
         console.warn(`Guessing you may want to parse the Year ${date}, you should pass it as a String ${date}, not a Number. Otherwise, ${date} will be treated as a Unix timestamp`)
       }
       if (cfg.args.length >= 2 && !d.p.customParseFormat) {
