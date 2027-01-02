@@ -14,6 +14,13 @@ afterEach(() => {
   MockDate.reset()
 })
 
+it('adds calendar days and weeks without changing the original offset date', () => {
+  const date = dayjs.utc('2024-02-28T18:00:00Z').utcOffset(330)
+  expect(date.add(0.6, 'day').format()).toBe('2024-02-29T23:30:00+05:30')
+  expect(date.add(0.5, 'week').format()).toBe('2024-03-03T23:30:00+05:30')
+  expect(date.format()).toBe('2024-02-28T23:30:00+05:30')
+})
+
 describe('UTC Get', () => {
   it('UTC Year', () => {
     expect(dayjs().utc().year()).toBe(moment().utc().year())
