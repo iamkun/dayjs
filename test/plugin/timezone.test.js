@@ -581,3 +581,15 @@ it('does not throw for invalid string in d.tz()', () => {
   expect(() => dayjs.tz('invalid', 'Europe/Skopje')).not.toThrow()
   expect(dayjs.tz('invalid', 'Europe/Skopje').isValid()).toBe(false)
 })
+
+it('clears IANA timezone metadata when switching to a fixed offset with keepLocalTime', () => {
+  const ny = dayjs.tz('2020-01-01 12:00:00', 'America/New_York')
+  const fixed = ny.utcOffset(8, true)
+  const mFixed = moment.tz('2020-01-01 12:00:00', 'America/New_York').utcOffset(8, true)
+
+  expect(fixed.format()).toBe(mFixed.format())
+  expect(fixed.startOf('day').format()).toBe(mFixed.clone().startOf('day').format())
+  expect(fixed.isSame(fixed, 'day')).toBe(true)
+  expect(fixed.isAfter(fixed, 'day')).toBe(false)
+  expect(ny.startOf('day').format()).toBe('2020-01-01T00:00:00-05:00')
+})
