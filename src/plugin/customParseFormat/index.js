@@ -10,6 +10,7 @@ const match1to2 = /\d\d?/ // 0 - 99
 const matchSigned = /[+-]?\d+/ // -inf - inf
 const matchOffset = /[+-]\d\d:?(\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
 const matchWord = /\d*[^-_:/,()\s\d]+/ // Word
+const matchOrdinal = /\d+-?[^-_:/,()\s\d]+/ // 1st, 13-ти
 
 let locale = {}
 
@@ -88,7 +89,7 @@ const expressions = {
   hh: [match1to2, addInput('hours')],
   D: [match1to2, addInput('day')],
   DD: [match2, addInput('day')],
-  Do: [matchWord, function (input) {
+  Do: [matchOrdinal, function (input) {
     const { ordinal } = locale;
     [this.day] = input.match(/\d+/)
     if (!ordinal) return
