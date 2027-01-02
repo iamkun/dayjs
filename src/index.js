@@ -350,7 +350,9 @@ class Dayjs {
   diff(input, units, float) {
     const unit = Utils.p(units)
     const that = dayjs(input)
-    const zoneDelta = (that.utcOffset() - this.utcOffset()) * C.MILLISECONDS_A_MINUTE
+    const zoneDelta = unit === C.D || unit === C.W
+      ? (that.utcOffset() - this.utcOffset()) * C.MILLISECONDS_A_MINUTE
+      : 0
     const diff = this - that
     const getMonth = () => Utils.m(this, that)
 
