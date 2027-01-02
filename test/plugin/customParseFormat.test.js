@@ -4,6 +4,7 @@ import dayjs from '../../src'
 import '../../src/locale/ru'
 import uk from '../../src/locale/uk'
 import '../../src/locale/zh-cn'
+import '../../src/locale/bg'
 import customParseFormat from '../../src/plugin/customParseFormat'
 import advancedFormat from '../../src/plugin/advancedFormat'
 import localizedFormats from '../../src/plugin/localizedFormat'
@@ -438,6 +439,14 @@ it('parse X x', () => {
   // x X starct parse requires advancedFormat plugin
   dayjs.extend(advancedFormat)
   expect(dayjs(input2, format2, true).valueOf()).toBe(moment(input2, format2, true).valueOf())
+})
+
+it('parses hyphenated Bulgarian ordinals without consuming date separators', () => {
+  dayjs.extend(advancedFormat)
+  const format = 'Do MMMM YYYY'
+  expect(dayjs('13-ти януари 2024', format, 'bg').format('YYYY-MM-DD')).toBe('2024-01-13')
+  expect(dayjs('1-ви-02-2024', 'Do-MM-YYYY', 'bg', true).format('YYYY-MM-DD')).toBe('2024-02-01')
+  expect(dayjs('13-ви януари 2024', format, 'bg', true).isValid()).toBe(false)
 })
 
 it('parse Q, [Q]', () => {
